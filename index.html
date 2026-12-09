@@ -109,6 +109,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <p class="note">Each answer starts at a hand-set layer. With a shared database connected, layers shift toward how often your group actually gives each answer, and naming something no friend said that day adds 20 points.</p>
 </section>
 
+<script src="questions.js"></script>
 <script>
 {
 const TIERS={10:'Contemporary',25:'Renaissance',50:'Medieval',75:'Ancient',100:'Pre-History'};
@@ -119,108 +120,13 @@ const EMO={0:'⬛',10:'🟫',25:'🟧',50:'🟦',75:'🟪',100:'🟨'};
 const ROUND=5,SECS=25;
 
 // Each prompt: q, tags by tier; entries "Display|alias|alias". nope: near-misses with a reason.
-const P=[
-{q:'Name a U.S. president who took office before 1900',t:{
-10:['George Washington|washington','Abraham Lincoln|lincoln|abe lincoln'],
-15:['Thomas Jefferson|jefferson','John Adams|adams','Andrew Jackson|jackson','Ulysses S. Grant|grant|ulysses grant'],
-30:['James Madison|madison','James Monroe|monroe','John Quincy Adams|quincy adams|jqa'],
-60:['Martin Van Buren|van buren','William Henry Harrison|harrison','James K. Polk|polk|james polk','Millard Fillmore|fillmore','James Buchanan|buchanan','Andrew Johnson|johnson','James Garfield|garfield','Grover Cleveland|cleveland','William McKinley|mckinley'],
-85:['John Tyler|tyler','Zachary Taylor|taylor','Franklin Pierce|pierce','Chester A. Arthur|arthur|chester arthur'],
-100:['Rutherford B. Hayes|hayes|rutherford hayes','Benjamin Harrison|ben harrison']},
-nope:{'theodore roosevelt':'Took office in 1901.','teddy roosevelt':'Took office in 1901.','benjamin franklin':'Never president.','alexander hamilton':'Never president.'}},
-{q:'Name a Roman emperor',t:{
-10:['Augustus|octavian|caesar augustus','Nero'],
-15:['Caligula','Marcus Aurelius|aurelius','Constantine|constantine the great'],
-30:['Tiberius','Claudius','Hadrian','Trajan','Commodus'],
-60:['Vespasian','Titus','Domitian','Diocletian','Septimius Severus|severus','Caracalla','Justinian'],
-85:['Nerva','Antoninus Pius|antoninus','Galba','Otho','Vitellius','Elagabalus|heliogabalus','Aurelian','Theodosius|theodosius the great','Valerian','Julian|julian the apostate','Valentinian'],
-100:['Romulus Augustulus','Pertinax','Didius Julianus','Maximinus Thrax','Philip the Arab','Gordian III|gordian','Probus','Jovian','Macrinus','Honorius','Gallienus','Decius','Lucius Verus','Galerius','Majorian']},
-nope:{'julius caesar':'Dictator, never emperor.','caesar':'Julius Caesar was dictator, never emperor.','pompey':'A general, never emperor.'}},
-{q:'Name a battle of the American Civil War',t:{
-10:['Gettysburg'],
-15:['Antietam|sharpsburg','Bull Run|manassas|first bull run|second bull run','Fort Sumter|sumter'],
-30:['Shiloh|pittsburg landing','Vicksburg'],
-60:['Fredericksburg','Chancellorsville','Chickamauga','Atlanta','Petersburg','Appomattox|appomattox court house','Chattanooga'],
-85:['Cold Harbor','The Wilderness|wilderness','Spotsylvania|spotsylvania court house','Franklin','Nashville','Mobile Bay','Fort Donelson','Lookout Mountain','Hampton Roads|monitor and merrimack|monitor vs merrimack','Fort Wagner|battery wagner'],
-100:['Stones River|murfreesboro','Pea Ridge|elkhorn tavern',"Wilson's Creek|wilsons creek",'Glorieta Pass','Seven Pines|fair oaks','Malvern Hill','Perryville','Olustee','Cedar Creek','Brandy Station','Monocacy','Fort Pillow',"Gaines' Mill|gaines mill",'Kennesaw Mountain','Champion Hill','Valverde']},
-nope:{'yorktown':'Revolutionary War (1781).','bunker hill':'Revolutionary War (1775).','alamo':'Texas Revolution (1836).'}},
-{q:'Name a country that fought on the Allied side in World War II',t:{
-10:['United States|usa|us|america','United Kingdom|uk|britain|great britain|england','Soviet Union|ussr|russia|soviets'],
-15:['France|free france','China'],
-30:['Canada','Australia','Poland'],
-60:['New Zealand','India','South Africa','Netherlands|holland','Belgium','Norway','Greece'],
-85:['Yugoslavia','Brazil','Mexico','Czechoslovakia','Philippines'],
-100:['Ethiopia','Luxembourg','Cuba','Mongolia','Iran','Iraq','Turkey','Egypt','Saudi Arabia','Liberia','Bolivia','Colombia','Peru','Chile','Argentina','Venezuela','Uruguay','Panama','Guatemala','Honduras','Haiti','Dominican Republic','Costa Rica','Nicaragua','El Salvador','Ecuador','Paraguay']},
-nope:{'italy':'Axis until 1943, then only a co-belligerent.','germany':'Axis power.','japan':'Axis power.','switzerland':'Neutral.','sweden':'Neutral.','spain':'Officially neutral.','ireland':'Neutral.'}},
-{q:'Name a pharaoh of ancient Egypt',t:{
-10:['Tutankhamun|tutankhamen|king tut|tut','Ramesses II|ramses ii|ramesses|ramses|ramesses the great|ramses the great'],
-15:['Cleopatra|cleopatra vii'],
-30:['Khufu|cheops','Akhenaten|akhenaton|amenhotep iv','Hatshepsut'],
-60:['Thutmose III|tuthmosis iii|thutmose','Narmer|menes','Djoser|zoser','Khafre|chephren'],
-85:['Menkaure|mycerinus','Seti I|seti','Amenhotep III','Sneferu|snefru','Ptolemy I|ptolemy i soter|ptolemy','Ahmose I|ahmose','Ramesses III|ramses iii'],
-100:['Merneptah','Pepi II|pepi','Senusret III|senusret|sesostris','Amenemhat III|amenemhat','Taharqa','Psamtik I|psamtik','Thutmose I','Horemheb','Sobekneferu','Den','Mentuhotep II|mentuhotep','Ay','Smenkhkare','Nectanebo II|nectanebo','Khasekhemwy']},
-nope:{'nefertiti':'Queen consort; whether she ever ruled alone is still debated.','imhotep':'An architect and official, not a pharaoh.','moses':'Not a pharaoh.'}},
-{q:'Name one of the six wives of Henry VIII',t:{
-10:['Anne Boleyn|boleyn'],
-15:['Catherine of Aragon|katherine of aragon|aragon'],
-30:['Jane Seymour|seymour'],
-60:['Anne of Cleves|cleves','Catherine Parr|katherine parr|parr'],
-85:['Catherine Howard|katherine howard|howard']},
-nope:{'mary boleyn':'His mistress, never his wife.','elizabeth':'His daughter, not a wife.'}},
-{q:'Name a signer of the Declaration of Independence',t:{
-10:['John Hancock|hancock','Benjamin Franklin|franklin|ben franklin','Thomas Jefferson|jefferson'],
-15:['John Adams|adams'],
-30:['Samuel Adams|sam adams'],
-60:['Benjamin Rush|rush','Roger Sherman|sherman','Robert Morris','Richard Henry Lee','Elbridge Gerry|gerry'],
-85:['Charles Carroll|carroll|charles carroll of carrollton','John Witherspoon|witherspoon','Caesar Rodney|rodney','Button Gwinnett|gwinnett','George Wythe|wythe','James Wilson'],
-100:['Stephen Hopkins','Francis Hopkinson|hopkinson','Josiah Bartlett|bartlett','Lyman Hall','Thomas McKean|mckean','Edward Rutledge|rutledge','Thomas Nelson Jr.|thomas nelson','Benjamin Harrison V|benjamin harrison','Carter Braxton|braxton','John Hart','Richard Stockton|stockton','George Read','Arthur Middleton|middleton','William Floyd|floyd','Philip Livingston|livingston','Lewis Morris','Robert Treat Paine|paine','William Ellery|ellery','Oliver Wolcott|wolcott','Samuel Chase','William Paca|paca','George Clymer|clymer','John Morton','James Smith','George Taylor','George Ross','Matthew Thornton|thornton','William Whipple|whipple','Samuel Huntington|huntington','William Williams','Thomas Heyward Jr.|thomas heyward','Thomas Lynch Jr.|thomas lynch','Abraham Clark','Francis Lewis','Thomas Stone','Joseph Hewes|hewes','William Hooper|hooper','John Penn','Francis Lightfoot Lee','George Walton']},
-nope:{'george washington':'Didn\'t sign: he was commanding the army in New York.','washington':'Didn\'t sign: he was commanding the army in New York.','alexander hamilton':'Not a signer.','hamilton':'Not a signer.','james madison':'Not a signer.','patrick henry':'Not a signer.'}},
-{q:'Name an empire that existed before 1500 CE',t:{
-10:['Roman|rome','Mongol|mongols|mongolian'],
-15:['Ottoman|ottomans','Persian|persia|achaemenid','Byzantine|eastern roman'],
-30:['Aztec|aztecs|mexica','Inca|incan|incas','Holy Roman','Babylonian|babylon','Macedonian|alexanders'],
-60:['Mali','Han','Maurya|mauryan','Carolingian|frankish','Abbasid','Umayyad','Assyrian|assyria|neo assyrian','Carthaginian|carthage','Tang','Ming'],
-85:['Gupta','Ghana','Songhai','Khmer|angkor','Akkadian|akkad','Parthian','Sasanian|sassanid|sasanid','Seleucid','Timurid','Song','Yuan','Golden Horde','Hittite'],
-100:['Kushan','Srivijaya','Majapahit','Aksumite|aksum|axum','Chola','Benin','Angevin','Kanem|kanem bornu','Qin','Toltec','Wari|huari','Tiwanaku','Ghaznavid','Seljuk','Fatimid','Delhi Sultanate|delhi','Vijayanagara','Khwarazmian','Ilkhanate','Mitanni','Elamite|elam']},
-nope:{'mughal':'Founded in 1526, just past the cutoff.','british':'Its empire grew after 1500.','spanish':'Its empire grew after 1500.','russian':'Proclaimed in 1721.','japanese':'The Empire of Japan dates from 1868.'}},
-{q:'Name a European explorer who reached the Americas before 1600',t:{
-10:['Christopher Columbus|columbus'],
-15:['Amerigo Vespucci|vespucci|amerigo','Leif Erikson|leif ericson|leif eriksson|leif'],
-30:['Ferdinand Magellan|magellan','Hernán Cortés|cortes|cortez','Francisco Pizarro|pizarro','Juan Ponce de León|ponce de leon'],
-60:['John Cabot|cabot|giovanni caboto','Hernando de Soto|de soto','Vasco Núñez de Balboa|balboa','Francisco Vázquez de Coronado|coronado','Jacques Cartier|cartier','Giovanni da Verrazzano|verrazzano|verrazano','Francis Drake|drake','Walter Raleigh|raleigh'],
-85:['Álvar Núñez Cabeza de Vaca|cabeza de vaca','Pedro Álvares Cabral|cabral','Francisco de Orellana|orellana','Sebastian Cabot','Pánfilo de Narváez|narvaez','Pedro de Valdivia|valdivia'],
-100:['Juan Rodríguez Cabrillo|cabrillo','Martin Frobisher|frobisher','Estevanico|esteban|estebanico','Juan de Grijalva|grijalva','Alonso de Ojeda|ojeda','Bjarni Herjólfsson|bjarni','Thorfinn Karlsefni|karlsefni','Vicente Yáñez Pinzón|pinzon','Diego de Almagro|almagro','Gaspar Corte-Real|corte real','Humphrey Gilbert','Tristán de Luna|de luna','Pedro Menéndez de Avilés|menendez','Juan de Oñate|onate']},
-nope:{'henry hudson':'First American voyage was 1609.','hudson':'First American voyage was 1609.','samuel de champlain':'First crossing was 1603.','champlain':'First crossing was 1603.','vasco da gama':'Sailed to India, not the Americas.','marco polo':'Went east to China.','lewis and clark':'1804, and they started in America.'}},
-{q:'Name a famous ship from before 1950',t:{
-10:['Titanic','Mayflower'],
-15:['Santa María|santa maria'],
-30:['Lusitania','USS Constitution|old ironsides|constitution','Niña|nina','Pinta','USS Arizona|arizona'],
-60:['Bismarck','HMS Victory|victory','USS Monitor|monitor','HMS Beagle|beagle','HMS Bounty|bounty','Amistad|la amistad','USS Maine|maine','USS Enterprise|enterprise'],
-85:['CSS Virginia|merrimack|merrimac|virginia','HMS Endeavour|endeavour|endeavor','Golden Hind|golden hinde','Mary Rose','Vasa|wasa','H. L. Hunley|hunley|hl hunley','Cutty Sark','Yamato','Graf Spee|admiral graf spee','USS Missouri|missouri','USS Indianapolis|indianapolis','HMS Hood|hood','HMS Dreadnought|dreadnought','Potemkin|battleship potemkin'],
-100:['Victoria|nao victoria','Half Moon|halve maen','Mary Celeste','Essex|whaleship essex','Clotilda','HMS Erebus|erebus','HMS Terror|terror','Endurance','Fram','SS Great Eastern|great eastern','Batavia','Whydah|whydah gally',"Queen Anne's Revenge|queen annes revenge",'Kon-Tiki|kon tiki']},
-nope:{'edmund fitzgerald':'Sank in 1975.','andrea doria':'Launched in 1951.','hindenburg':'An airship, not a ship.'}},
-{q:'Name a woman who ruled a country in her own right before 1900',t:{
-10:['Elizabeth I|elizabeth|queen elizabeth','Queen Victoria|victoria'],
-15:['Cleopatra|cleopatra vii','Catherine the Great|catherine ii|catherine'],
-30:['Mary, Queen of Scots|mary queen of scots','Isabella I of Castile|isabella|isabella i','Mary I|mary i of england|bloody mary'],
-60:['Maria Theresa','Hatshepsut','Wu Zetian|empress wu','Empress Dowager Cixi|cixi','Boudica|boudicca','Queen Anne|anne'],
-85:['Zenobia','Liliuokalani|liliuokalani','Elizabeth of Russia|elizabeth petrovna','Mary II','Christina of Sweden|christina','Empress Matilda|matilda','Nzinga|njinga'],
-100:['Tamar of Georgia|tamar','Seondeok of Silla|seondeok','Empress Suiko|suiko','Irene of Athens|irene','Ranavalona I|ranavalona','Margaret I of Denmark|margaret i','Urraca of León|urraca','Jadwiga of Poland|jadwiga','Sobekneferu','Anna of Russia|anna ioannovna','Maria II of Portugal|maria ii','Isabella II of Spain|isabella ii','Joanna of Castile|joanna','Wilhelmina|wilhelmina of the netherlands']},
-nope:{'marie antoinette':'Queen consort; she never ruled in her own right.','anne boleyn':'Queen consort only.','nefertiti':'Queen consort; whether she ruled alone is debated.','josephine':'Empress consort only.','queen elizabeth ii':'Reigned from 1952.','elizabeth ii':'Reigned from 1952.'}},
-{q:'Name a city that hosted the Summer Olympics before 2000',t:{
-10:['Athens'],
-15:['London','Paris','Los Angeles|la','Berlin'],
-30:['Atlanta','Barcelona','Moscow','Seoul','Tokyo'],
-60:['Mexico City','Munich','Montreal','Rome'],
-85:['Melbourne','Helsinki','Amsterdam','Antwerp','Stockholm'],
-100:['St. Louis|st louis|saint louis']},
-nope:{'sydney':'Hosted in 2000, one year too late.','beijing':'Hosted in 2008.','calgary':'Winter Games only.','lake placid':'Winter Games only.','sarajevo':'Winter Games only.'}}
-];
+const P=Array.isArray(window.QUESTIONS)?window.QUESTIONS:[];   // the question bank lives in questions.js
 
 // ---- matching
-const STOP=/^(the|battle of|siege of|king|queen|emperor|empress|pharaoh|president|saint|st|uss|hms|rms|css|ss|nao|sir|general) /;
+const STOP=/^(the|battle of|siege of|treaty of|peace of|congress of|convention of|fall of|king|queen|emperor|empress|pharaoh|president|saint|st|uss|hms|rms|css|ss|nao|sir|general) /;
 const TAIL=/ (empire|dynasty|caliphate|sultanate|kingdom)$/;
 function norm(s){let x=s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  x=x.replace(/ (\d{1,2})$/,(m,d)=>+d>=1&&+d<=20?' '+['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv','xvi','xvii','xviii','xix','xx'][d-1]:m);
   let y;do{y=x;x=x.replace(STOP,'').replace(TAIL,'')}while(x!==y);return x}
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
 const RN=/ (i|ii|iii|iv|v|vi|vii|viii|ix|x)$/;
@@ -238,6 +144,21 @@ function today(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1
 function digNo(){const d=new Date(),s=new Date(2026,11,1);return Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-s)/864e5)+1}
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function pick(seed){const r=rng(seed),idx=P.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return idx.slice(0,ROUND)}
+// ---- daily schedule with no repeats
+// The bank is shuffled into a cycle; each day takes the next ROUND prompts, so nothing repeats within a cycle.
+// Prompts used near the end of one cycle are moved to the back of the next, so they can't come straight back.
+const EPOCH=new Date(2026,11,1),CYC=new Map();
+function dayIndex(){const d=new Date();return Math.max(0,Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5))}
+function cycleOrder(c){if(CYC.has(c))return CYC.get(c);
+  const r=rng(7919*(c+1)),o=P.map((_,i)=>i);
+  for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+  let res=o;
+  if(c>0){const per=Math.floor(P.length/ROUND),prev=cycleOrder(c-1),tail=Math.ceil(per/2);
+    const recent=new Set(prev.slice((per-tail)*ROUND,per*ROUND));
+    res=[...o.filter(i=>!recent.has(i)),...o.filter(i=>recent.has(i))]}
+  CYC.set(c,res);return res}
+function dailyPicks(day=dayIndex()){const per=Math.max(1,Math.floor(P.length/ROUND)),c=Math.floor(day/per),k=day%per;
+  return cycleOrder(c).slice(k*ROUND,(k+1)*ROUND)}
 const KEY='strata-daily-'+today();
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
 const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
@@ -250,8 +171,6 @@ const FOSSIL='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16m-1.5 0
 $('tiers').innerHTML=Object.keys(TIERS).map(t=>`<div class="tier t${t}"><b>${TIERS[t]} · ${t}</b>${TIP[t]}</div>`).join('');
 
 P.forEach(p=>{const t={};for(const k in p.t)(t[nt(+k)]||(t[nt(+k)]=[])).push(...p.t[k]);p.t=t});
-const IDS=['pres','rome','cw','ww2','egypt','henry','decl','empire','explore','ship','queens','olym'];
-P.forEach((p,i)=>p.id=IDS[i]);
 const PID=Object.fromEntries(P.map((p,i)=>[p.id,i]));
 
 // ---- storage adapter: the only code that knows where shared data lives.
@@ -288,7 +207,7 @@ const asPlay=()=>({id:S.id,date:S.date,ans:S.res});
 
 let S=null,timer=null,view='intro';
 function start(mode){const seed=mode==='daily'?today():Math.floor(Math.random()*1e9);
-  S={mode,id:mode==='daily'?Store.playId():null,date:mode==='daily'?today():null,order:pick(seed),i:0,res:[]};
+  S={mode,id:mode==='daily'?Store.playId():null,date:mode==='daily'?today():null,order:mode==='daily'?dailyPicks():pick(seed),i:0,res:[]};
   $('dignum').textContent=mode==='daily'?'Dig #'+digNo():'Practice dig';ask()}
 
 function drawTrench(fresh){const L=[],pl=S&&asPlay();for(let i=0;i<ROUND;i++){const r=S&&S.res[i];
@@ -433,6 +352,7 @@ function arch(){let only=-1;const q=$('aq');
   draw()}
 
 function intro(){view='intro';
+  if(!P.length){card.innerHTML='<h2 class="q">Questions didn\'t load</h2><p>Make sure questions.js is uploaded next to index.html.</p>';return}
   const mine=Store.me&&Store.plays.find(p=>p.id===Store.playId()&&p.ans.length===ROUND);
   if(mine){S={mode:'daily',id:mine.id,date:mine.date,order:mine.order.map(id=>PID[id]).filter(i=>i!=null),res:mine.ans,i:ROUND,saved:true};$('dignum').textContent='Dig #'+digNo();end();return}
   const done=load();
