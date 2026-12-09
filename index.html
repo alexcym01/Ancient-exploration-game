@@ -54,6 +54,21 @@ pre.share{margin:0;padding:12px 14px;border-radius:10px;background:var(--bg);bor
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}
+.card{position:relative;overflow:hidden}
+.card>.scene,.verdict>.scene,.tier>.scene{position:absolute;inset:0;z-index:0}
+.scene svg{width:100%;height:100%;display:block}
+.card>.scene{animation:scin 1s ease-out}.verdict.anim>.scene{animation:scin 1.3s ease-out}
+@keyframes scin{from{opacity:0;transform:scale(1.08)}}
+.scrim{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(12,9,7,.05),rgba(12,9,7,.45) 42%,rgba(12,9,7,.85))}
+.card.scene-on{color:#fff;border-color:transparent;min-height:500px}
+.card.scene-on>:not(.scene):not(.scrim){position:relative;z-index:1}
+.card.scene-on .meta{color:rgba(255,255,255,.88)}
+.card.scene-on .q{text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.card.scene-on .finds,.card.scene-on .finds span{color:#fff}
+.card.scene-on .result{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.verdict{position:relative;overflow:hidden;border-radius:12px;min-height:300px;display:flex;align-items:flex-end;color:#fff}
+.vin{position:relative;z-index:1;padding:20px;display:flex;flex-direction:column;gap:4px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.vk{font-size:14px;opacity:.9}.vt{font-size:clamp(32px,5vw,46px)}.vs{margin-top:6px}.vs b{font-size:40px;margin-right:6px}
 .arch{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:12px}
 .arch h3{font-family:"Bodoni Moda",Georgia,serif;font-size:26px;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -99,7 +114,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .ladder{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 40px}
 .ladder h2{font-size:26px;margin-bottom:12px}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.tier{border-radius:10px;padding:10px 12px;background:var(--c);color:#fff}
+.tier{position:relative;overflow:hidden;border-radius:10px;padding:10px 12px;background:var(--c);color:#fff;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.tier>:not(.scene):not(.scrim){position:relative;z-index:1}
 .tier b{display:block;font-size:18px}
 .note{color:var(--mute);font-size:14px;margin:12px 0 0}
 </style>
@@ -168,7 +184,7 @@ const $=id=>document.getElementById(id);
 const card=$('card');
 const FOSSIL='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16m-1.5 0a1.5 1.5 0 1 0 3 0a3.5 3.5 0 1 0-7 0a6 6 0 1 0 12 0a9 9 0 1 0-18 0a12 12 0 0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
-$('tiers').innerHTML=Object.keys(TIERS).map(t=>`<div class="tier t${t}"><b>${TIERS[t]} · ${t}</b>${TIP[t]}</div>`).join('');
+
 
 P.forEach(p=>{const t={};for(const k in p.t)(t[nt(+k)]||(t[nt(+k)]=[])).push(...p.t[k]);p.t=t});
 const PID=Object.fromEntries(P.map((p,i)=>[p.id,i]));
@@ -205,7 +221,90 @@ function scoreOf(play,i){const a=play.ans[i];if(!a||!a.disp)return{tier:0,pts:0,
 const totalOf=play=>play.ans.reduce((t,_,i)=>t+scoreOf(play,i).pts,0);
 const asPlay=()=>({id:S.id,date:S.date,ans:S.res});
 
-let S=null,timer=null,view='intro';
+// ---- era scenes: hand-drawn SVG backdrops, one per tier (0 = no find)
+const SC=(()=>{
+  const W=800,H=450,R=a=>{let s=a;return()=>(s=(s*16807)%2147483647)/2147483647};
+  const sky=(id,stops)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  const wrap=(defs,body)=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+  const hills=(pts,fill)=>`<path d="M0 ${H} L${pts.map(p=>p.join(' ')).join(' L')} L${W} ${H}Z" fill="${fill}"/>`;
+
+  // Contemporary: city skyline at dusk
+  function c10(){const r=R(7);let b='',w='';let x=-10;
+    while(x<W){const bw=40+r()*70,bh=90+r()*220,y=H-60-bh,shade=r()>.5?'#1c2140':'#232a52';
+      b+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh+60}" fill="${shade}"/><rect x="${x}" y="${y}" width="4" height="${bh+60}" fill="#3a4580" opacity=".7"/>`;
+      if(r()>.75)b+=`<rect x="${x+bw/2-2}" y="${y-30}" width="4" height="30" fill="${shade}"/><circle cx="${x+bw/2}" cy="${y-32}" r="3" fill="#ff6b6b"/>`;
+      for(let wy=y+12;wy<H-70;wy+=18)for(let wx=x+8;wx<x+bw-10;wx+=14)if(r()>.55)w+=`<rect x="${wx}" y="${wy}" width="6" height="9" fill="#ffd77a" opacity="${.5+r()*.5}"/>`;
+      x+=bw+4}
+    return wrap(sky('c10s',[[0,'#141a3a'],[.55,'#7b3f73'],[1,'#ff9a5a']])+'<radialGradient id="c10g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>',
+      `<rect width="${W}" height="${H}" fill="url(#c10s)"/><circle cx="560" cy="300" r="150" fill="url(#c10g)"/><circle cx="560" cy="300" r="52" fill="#ffcf8a"/>${b}${w}<rect y="${H-60}" width="${W}" height="60" fill="#10132a"/><line x1="0" y1="${H-32}" x2="${W}" y2="${H-32}" stroke="#ffd77a" stroke-width="3" stroke-dasharray="30 20" opacity=".5"/>`)}
+
+  // Renaissance: domed cathedral over Tuscan hills with cypresses
+  function c25(){const r=R(3);let cyp='';for(let i=0;i<14;i++){const x=20+i*58+r()*20,h=60+r()*70,y=H-70-r()*40;cyp+=`<ellipse cx="${x}" cy="${y-h/2}" rx="${9+r()*5}" ry="${h/2}" fill="#2f4a25"/><ellipse cx="${x-3}" cy="${y-h/2}" rx="4" ry="${h/2-6}" fill="#4d6b37" opacity=".6"/>`}
+    const dome=`<g transform="translate(400 0)">
+      <rect x="-150" y="250" width="300" height="90" fill="#c9a37a"/><rect x="-150" y="250" width="300" height="12" fill="#e6c9a3"/>
+      <rect x="-95" y="205" width="190" height="50" fill="#d8b892"/><rect x="-95" y="205" width="190" height="8" fill="#efd9b8"/>
+      <path d="M-85 208 Q-85 90 0 78 Q85 90 85 208Z" fill="#b5532e"/><path d="M0 78 Q85 90 85 208 L40 208 Q40 100 0 78Z" fill="#8e3d21"/>
+      ${[-55,-25,25,55].map(dx=>`<path d="M${dx} 208 Q${dx*.7} 120 0 80" stroke="#f0d6b0" stroke-width="3" fill="none"/>`).join('')}
+      <rect x="-12" y="52" width="24" height="30" fill="#efd9b8"/><path d="M-14 52 L0 30 L14 52Z" fill="#b5532e"/><line x1="0" y1="30" x2="0" y2="14" stroke="#efd9b8" stroke-width="3"/>
+      <rect x="170" y="120" width="44" height="220" fill="#d8b892"/><rect x="170" y="120" width="10" height="220" fill="#efd9b8"/><path d="M166 120 L192 92 L218 120Z" fill="#b5532e"/>
+      ${[0,1,2,3,4].map(i=>`<rect x="${-130+i*60}" y="280" width="16" height="30" rx="8" fill="#6b4a33"/>`).join('')}</g>`;
+    return wrap(sky('c25s',[[0,'#f7e3b0'],[.6,'#f2b46a'],[1,'#e58a4e']]),
+      `<rect width="${W}" height="${H}" fill="url(#c25s)"/><circle cx="150" cy="120" r="46" fill="#fff3d2" opacity=".9"/>
+      ${hills([[0,300],[160,250],[330,285],[520,240],[690,280],[800,255]],'#a9a35d')}${dome}
+      ${hills([[0,360],[200,330],[420,365],[620,325],[800,350]],'#7c8a43')}${cyp}${hills([[0,410],[260,390],[520,415],[800,395]],'#55652f')}`)}
+
+  // Medieval: castle on a crag under a grey sky
+  function c50(){const crenel=(x,y,w)=>{let s='';for(let i=0;i<w;i+=14)s+=`<rect x="${x+i}" y="${y-10}" width="8" height="10" fill="#6a7180"/>`;return s};
+    const tower=(x,y,w,h,roof)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5b6271"/><rect x="${x}" y="${y}" width="6" height="${h}" fill="#8a92a3"/>${roof?`<path d="M${x-6} ${y} L${x+w/2} ${y-55} L${x+w+6} ${y}Z" fill="#3d3550"/><path d="M${x+w/2} ${y-55} L${x+w+6} ${y} L${x+w/2} ${y}Z" fill="#2b2540"/><line x1="${x+w/2}" y1="${y-55}" x2="${x+w/2}" y2="${y-80}" stroke="#2b2540" stroke-width="2"/><path d="M${x+w/2} ${y-80} l22 6 l-22 6z" fill="#c0392b"/>`:crenel(x,y,w)}<rect x="${x+w/2-4}" y="${y+25}" width="8" height="16" rx="4" fill="#1f2230"/>`;
+    return wrap(sky('c50s',[[0,'#3d4c66'],[.7,'#8d9db3'],[1,'#c4cbd4']]),
+      `<rect width="${W}" height="${H}" fill="url(#c50s)"/>
+      <g fill="#dfe4ea" opacity=".55"><ellipse cx="160" cy="90" rx="110" ry="22"/><ellipse cx="230" cy="78" rx="70" ry="20"/><ellipse cx="620" cy="120" rx="130" ry="24"/></g>
+      ${hills([[0,270],[120,210],[230,250],[360,190],[480,240],[640,200],[800,250]],'#55627a')}
+      <path d="M200 ${H} L260 330 L330 300 L470 296 L560 320 L610 ${H}Z" fill="#3f4656"/><path d="M470 296 L560 320 L610 ${H} L520 ${H}Z" fill="#323846"/>
+      <rect x="290" y="210" width="240" height="95" fill="#5b6271"/>${crenel(290,210,240)}
+      ${tower(270,150,50,155,true)}${tower(500,150,50,155,true)}${tower(385,110,52,195,true)}
+      <path d="M395 305 L395 265 Q411 245 427 265 L427 305Z" fill="#1f2230"/>
+      ${hills([[0,400],[180,370],[380,395],[600,365],[800,390]],'#2c3340')}`)}
+
+  // Ancient: pyramids and palms on the Nile at sunset
+  function c75(){const pyr=(x,b,h,l,d)=>`<path d="M${x-b} 360 L${x} ${360-h} L${x+b} 360Z" fill="${l}"/><path d="M${x} ${360-h} L${x+b} 360 L${x+b*.15} 360Z" fill="${d}"/>`;
+    const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q6 -60 -4 -120" stroke="#3a2a17" stroke-width="7" fill="none"/>${[-70,-30,10,50,-110].map(a=>`<path d="M-4 -120 q${Math.cos(a*Math.PI/180)*40} ${Math.sin(a*Math.PI/180)*30-10} ${Math.cos(a*Math.PI/180)*75} ${Math.sin(a*Math.PI/180)*40+20}" stroke="#2f4a1e" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+    return wrap(sky('c75s',[[0,'#203a6b'],[.5,'#c46a3a'],[1,'#f4c46e']])+sky('c75r',[[0,'#e9a75a'],[1,'#20406b']]),
+      `<rect width="${W}" height="${H}" fill="url(#c75s)"/><circle cx="420" cy="250" r="80" fill="#ffe0a0" opacity=".95"/>
+      ${pyr(250,150,170,'#e2b15b','#a9742f')}${pyr(470,120,135,'#d9a452','#9c6a2a')}${pyr(640,80,90,'#d19a4b','#946226')}
+      <rect y="358" width="${W}" height="30" fill="#d7a659"/><path d="M0 385 Q200 375 400 388 T800 382 L800 ${H} L0 ${H}Z" fill="url(#c75r)"/>
+      <rect y="400" width="${W}" height="3" fill="#ffe0a0" opacity=".35"/>
+      ${palm(70,380,1)}${palm(125,385,.8)}${palm(735,382,1.05)}`)}
+
+  // Pre-History: from a painted cave, mammoths cross a volcanic dawn
+  function c100(){const mam=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><ellipse cx="0" cy="0" rx="62" ry="44"/><path d="M-60 -10 Q-40 -70 10 -48 Z"/><circle cx="-62" cy="-18" r="26"/><path d="M-82 -10 Q-100 30 -86 52 L-78 50 Q-88 26 -70 0Z"/><path d="M-72 4 Q-104 18 -98 -12" stroke="#f3ead8" stroke-width="5" fill="none" stroke-linecap="round"/>${[-40,-14,18,42].map(lx=>`<rect x="${lx}" y="20" width="16" height="44" rx="4"/>`).join('')}<path d="M58 -4 q14 10 8 30" stroke="${f}" stroke-width="5" fill="none"/></g>`;
+    const hand=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})" fill="#c4642c" opacity=".75"><ellipse cx="0" cy="0" rx="10" ry="12"/>${[-8,-3,2,7].map((fx,i)=>`<rect x="${fx-2}" y="${-30+Math.abs(i-1.5)*3}" width="5" height="20" rx="2.5"/>`).join('')}<rect x="8" y="-6" width="5" height="16" rx="2.5" transform="rotate(-40 10 0)"/></g>`;
+    return wrap(sky('p1s',[[0,'#2a1740'],[.55,'#8a3b4a'],[1,'#f08a4b']])+'<radialGradient id="p1f" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".8"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>',
+      `<rect width="${W}" height="${H}" fill="url(#p1s)"/>
+      <path d="M380 330 L470 150 L500 150 L600 330Z" fill="#3b2430"/><path d="M485 150 L500 150 L600 330 L540 330Z" fill="#2a1822"/>
+      <path d="M470 150 Q485 90 470 40 Q500 90 500 150Z" fill="#ff8c42" opacity=".85"/><circle cx="486" cy="150" r="30" fill="url(#p1f)"/>
+      <g fill="#5a3340" opacity=".7"><ellipse cx="470" cy="40" rx="40" ry="18"/><ellipse cx="510" cy="20" rx="50" ry="16"/></g>
+      ${hills([[0,330],[200,300],[400,335],[650,305],[800,325]],'#4a2a36')}
+      ${mam(330,345,.55,'#2b1a24')}${mam(430,355,.42,'#2b1a24')}${mam(520,350,.36,'#2b1a24')}
+      <circle cx="400" cy="430" r="120" fill="url(#p1f)"/>
+      <path d="M0 0 L${W} 0 L${W} ${H} L680 ${H} Q720 260 650 120 Q560 30 400 40 Q240 30 150 120 Q80 260 120 ${H} L0 ${H}Z" fill="#2a1a12"/>
+      <path d="M120 ${H} Q80 260 150 120 Q240 30 400 40 Q560 30 650 120 Q720 260 680 ${H}" stroke="#4a3022" stroke-width="12" fill="none"/>
+      ${hand(60,160,-10)}${hand(735,200,12)}${hand(95,300,5)}
+      
+      <path d="M340 ${H} l30 -40 l30 40z" fill="#ffb347" opacity=".9"/><path d="M360 ${H} l20 -60 l20 60z" fill="#ffd27a"/>`)}
+
+  // No find: an empty, dark trench
+  function c0(){let s='';const r=R(11);for(let y=60;y<H;y+=38+r()*20)s+=`<path d="M0 ${y} Q200 ${y-10+r()*20} 400 ${y} T800 ${y}" stroke="#4a3b33" stroke-width="${2+r()*4}" fill="none" opacity=".6"/>`;
+    return wrap(sky('z0s',[[0,'#2b2320'],[1,'#120d0b']]),`<rect width="${W}" height="${H}" fill="url(#z0s)"/>${s}`)}
+
+  const F={0:c0,10:c10,25:c25,50:c50,75:c75,100:c100},cache={};
+  return t=>cache[t]||(cache[t]=(F[t]||c0)())
+})();
+const RANK={10:['Headline Reader','You kept to the well-trodden ground. Try the answers others skip.'],25:['Scholar','A solid dig through familiar centuries.'],50:['Chronicler','You reached the medieval layer. Real depth.'],75:['Oracle','Deep cuts all round. Few players dig this far.'],100:['Keeper of Deep Time','Answers almost nobody finds. A true wonder.']};
+function finalTier(total){const avg=total/ROUND;return avg>=70?100:avg>=48?75:avg>=28?50:avg>=15?25:10}
+
+$('tiers').innerHTML=Object.keys(TIERS).map(t=>`<div class="tier t${t}"><div class="scene">${SC(+t)}</div><div class="scrim"></div><b>${TIERS[t]} · ${t}</b><span>${TIP[t]}</span></div>`).join('');
+let S=null,timer=null,view='intro',lastFt=null;
 function start(mode){const seed=mode==='daily'?today():Math.floor(Math.random()*1e9);
   S={mode,id:mode==='daily'?Store.playId():null,date:mode==='daily'?today():null,order:mode==='daily'?dailyPicks():pick(seed),i:0,res:[]};
   $('dignum').textContent=mode==='daily'?'Dig #'+digNo():'Practice dig';ask()}
@@ -248,7 +347,7 @@ Reply with JSON only: {"valid":true or false,"name":"the standard name of the th
   else res={ok:false,disp:raw.slice(0,80),reason:String(v.reason||'Not a correct answer.')};   // rejections stay local
   book[k]=res;if(res.ok&&res.live)book[norm(res.disp)]=res;keepLearned();return res}
 
-function ask(){view='play';const p=P[S.order[S.i]];drawTrench();
+function ask(){view='play';card.classList.remove('scene-on');const p=P[S.order[S.i]];drawTrench();
   card.innerHTML=`<div class="meta"><span>Prompt ${S.i+1} of ${ROUND}</span><span id="secs">${SECS}s</span></div>
   <h2 class="q">${esc(p.q)}</h2><div class="bar" id="bar"><i></i></div>
   <form class="row" id="f"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type one answer" aria-label="Your answer"><button class="btn" id="dig">Dig</button></form>
@@ -278,7 +377,8 @@ function finish(m,typed){clearInterval(timer);const p=P[S.order[S.i]];
   const shown=deep.sort(()=>Math.random()-.5).slice(0,3);
   const last=S.i===ROUND-1;
   const why=sc.N?`${sc.c?`Your group has given it ${sc.c} of ${sc.N} times`:`No one in your group has given it (${sc.N} answers so far)`}.`:(r.live?'Verified live; rarity is an estimate.':'');
-  card.innerHTML=`<div class="meta"><span>Prompt ${S.i+1} of ${ROUND}</span><span>${m?'Found':'Time\'s up'}</span></div>
+  card.classList.add('scene-on');
+  card.innerHTML=`<div class="scene">${SC(m?sc.tier:0)}</div><div class="scrim"></div><div class="meta"><span>Prompt ${S.i+1} of ${ROUND}</span><span>${m?'You dug into the '+TIERS[sc.tier]+' layer':'Time\'s up'}</span></div>
   <h2 class="q">${esc(p.q)}</h2>
   ${m?`<div class="result t${sc.tier}"><b>+${sc.pts}</b><div><strong>${esc(r.disp)}</strong><small>${TIERS[sc.tier]} (${TIP[sc.tier]})${sc.bonus?' + '+sc.bonus+' unique-today bonus':''}. ${why}</small></div></div>`
      :`<div class="result t0"><b>0</b><div><strong>No find this layer</strong><small>The clock ran out.</small></div></div>`}
@@ -287,9 +387,9 @@ function finish(m,typed){clearInterval(timer);const p=P[S.order[S.i]];
   $('next').focus();$('next').onclick=()=>{S.i++;if(last)end();else ask()}}
 
 function shareText(){const pl=asPlay();
-  return `Strata ${S.mode==='daily'?'Dig #'+digNo():'Practice'} · ${totalOf(pl)} pts\n${S.res.map((_,i)=>EMO[scoreOf(pl,i).tier]).join('')}`}
+  const tot=totalOf(pl);return `Strata ${S.mode==='daily'?'Dig #'+digNo():'Practice'} · ${tot} pts · ${RANK[finalTier(tot)][0]}\n${S.res.map((_,i)=>EMO[scoreOf(pl,i).tier]).join('')}`}
 
-function end(){view='end';
+function end(){view='end';card.classList.remove('scene-on');lastFt=null;
   if(S.mode==='daily'&&!S.saved){S.id=S.id||Store.playId();if(S.id)S.saved=true;save(S);
     if(S.id)Store.savePlay({id:S.id,uid:Store.me,date:S.date,order:S.order.map(i=>P[i].id),ans:S.res}).catch(()=>{})}
   drawTrench();
@@ -311,7 +411,8 @@ function end(){view='end';
   $('pr').onclick=()=>start('practice')}
 
 function paintScore(){if(!$('sc'))return;const pl=asPlay(),tot=totalOf(pl),best=Math.max(0,...S.res.map((_,i)=>scoreOf(pl,i).tier));
-  $('sc').innerHTML=`<div class="serif big">${tot}</div><div style="color:var(--mute)">points · deepest layer: ${best?TIERS[best]:'none'}</div>
+  const ft=finalTier(tot),[title,blurb]=RANK[ft],anim=ft!==lastFt;lastFt=ft;
+  $('sc').innerHTML=`<div class="verdict t${ft}${anim?' anim':''}"><div class="scene">${SC(ft)}</div><div class="scrim"></div><div class="vin"><span class="vk">Your dig reached the ${TIERS[ft]} layer</span><strong class="serif vt">${title}</strong><span>${blurb}</span><div class="vs"><b class="serif">${tot}</b>points · deepest find: ${best?TIERS[best]:'none'}</div></div></div>
   <table><thead><tr><th>Prompt</th><th>Your find</th><th class="n">Pts</th></tr></thead><tbody>
   ${S.res.map((r,i)=>{const sc=scoreOf(pl,i);return`<tr><td>${esc(P[S.order[i]].q)}</td><td>${r.disp?esc(r.disp)+(sc.bonus?' <small>(unique)</small>':''):'—'}</td><td class="n">${sc.pts}</td></tr>`}).join('')}</tbody></table>`;
   $('sh').textContent=shareText()}
@@ -351,7 +452,7 @@ function arch(){let only=-1;const q=$('aq');
     $('al').innerHTML=out.join('')||'<p class="miss">Nothing matches that search. Try part of a name.</p>'}
   draw()}
 
-function intro(){view='intro';
+function intro(){view='intro';card.classList.remove('scene-on');
   if(!P.length){card.innerHTML='<h2 class="q">Questions didn\'t load</h2><p>Make sure questions.js is uploaded next to index.html.</p>';return}
   const mine=Store.me&&Store.plays.find(p=>p.id===Store.playId()&&p.ans.length===ROUND);
   if(mine){S={mode:'daily',id:mine.id,date:mine.date,order:mine.order.map(id=>PID[id]).filter(i=>i!=null),res:mine.ans,i:ROUND,saved:true};$('dignum').textContent='Dig #'+digNo();end();return}
