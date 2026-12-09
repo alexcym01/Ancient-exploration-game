@@ -43,12 +43,13 @@ nope:{"italy":"Axis until 1943, then only a co-belligerent.","germany":"Axis pow
  100:["Merneptah","Pepi II|pepi","Senusret III|senusret|sesostris","Amenemhat III|amenemhat","Taharqa","Psamtik I|psamtik","Thutmose I","Horemheb","Sobekneferu","Den","Mentuhotep II|mentuhotep","Ay","Smenkhkare","Nectanebo II|nectanebo","Khasekhemwy"]},
 nope:{"nefertiti":"Queen consort; whether she ever ruled alone is still debated.","imhotep":"An architect and official, not a pharaoh.","moses":"Not a pharaoh."}},
 
-{id:"henry",q:"Name one of the six wives of Henry VIII",t:{
- 10:["Anne Boleyn|boleyn"],
- 25:["Catherine of Aragon|katherine of aragon|aragon","Jane Seymour|seymour"],
- 50:["Anne of Cleves|cleves","Catherine Parr|katherine parr|parr"],
- 75:["Catherine Howard|katherine howard|howard"]},
-nope:{"mary boleyn":"His mistress, never his wife.","elizabeth":"His daughter, not a wife."}},
+{id:"henry",q:"Name a queen consort of England or Britain",t:{
+ 10:["Anne Boleyn|boleyn","Catherine of Aragon|katherine of aragon|aragon"],
+ 25:["Jane Seymour|seymour","Queen Camilla|camilla|camilla parker bowles","Elizabeth Bowes-Lyon|queen mother|elizabeth the queen mother|bowes lyon","Eleanor of Aquitaine|aquitaine"],
+ 50:["Anne of Cleves|cleves","Catherine Parr|katherine parr|parr","Catherine Howard|katherine howard|howard","Elizabeth of York","Elizabeth Woodville|woodville","Margaret of Anjou","Mary of Teck|teck","Charlotte of Mecklenburg-Strelitz|queen charlotte|charlotte"],
+ 75:["Isabella of France|she wolf of france","Eleanor of Castile","Catherine of Valois","Anne Neville","Philippa of Hainault","Matilda of Flanders","Alexandra of Denmark|queen alexandra|alexandra","Catherine of Braganza|braganza","Henrietta Maria","Caroline of Brunswick","Emma of Normandy|emma","Anne of Denmark","Mary of Modena|modena"],
+ 100:["Eleanor of Provence","Isabella of Angoulême|isabella of angouleme","Berengaria of Navarre|berengaria","Matilda of Scotland|edith of scotland","Adeliza of Louvain|adeliza","Matilda of Boulogne","Anne of Bohemia","Isabella of Valois","Joan of Navarre","Caroline of Ansbach","Adelaide of Saxe-Meiningen|queen adelaide|adelaide","Edith of Wessex","Margaret of France","Ælfthryth|aelfthryth|elfrida"]},
+nope:{"elizabeth i":"A queen regnant, ruling in her own right.","victoria":"A queen regnant, ruling in her own right.","mary i":"A queen regnant, ruling in her own right.","elizabeth ii":"A queen regnant, ruling in her own right.","diana":"Never queen; she and Charles divorced in 1996.","princess diana":"Never queen; she and Charles divorced in 1996.","prince philip":"A prince consort, not a queen.","prince albert":"A prince consort, not a queen.","mary queen of scots":"Queen of Scotland in her own right.","wallis simpson":"Edward VIII abdicated to marry her; she was never queen.","mary boleyn":"Henry VIII's mistress, never his wife."}},
 
 {id:"decl",q:"Name a signer of the Declaration of Independence",t:{
  10:["John Hancock|hancock","Benjamin Franklin|franklin|ben franklin","Thomas Jefferson|jefferson"],
@@ -210,12 +211,13 @@ nope:{"joe biden":"Became president in 2021.","lyndon johnson":"Became president
  100:["Vivian Fuchs|fuchs","Lincoln Ellsworth|ellsworth","Hubert Wilkins|wilkins","Adolf Erik Nordenskiöld|nordenskiold","Fabian von Bellingshausen|bellingshausen","Jules Dumont d'Urville|dumont d urville|d urville","Henry Bowers|bowers","Edgar Evans","Frank Worsley|worsley","Carsten Borchgrevink|borchgrevink","Salomon August Andrée|andree","Adrien de Gerlache|de gerlache|gerlache","Otto Sverdrup|sverdrup","Knud Rasmussen|rasmussen","Frank Wild|wild","Charles Wilkes|wilkes","Elisha Kent Kane|kane","Vitus Bering|bering","Willem Barentsz|barentsz|barents","Henry Hudson|hudson","Martin Frobisher|frobisher","Nobu Shirase|shirase","Erich von Drygalski|drygalski","Jean-Baptiste Charcot|charcot","William Speirs Bruce|bruce","Apsley Cherry-Garrard|cherry garrard","Finn Ronne|ronne","Paul Siple|siple"]},
 nope:{"neil armstrong":"The Moon, not the poles.","christopher columbus":"Never went near the poles.","columbus":"Never went near the poles.","jacques cousteau":"An ocean explorer, mostly after 1960."}},
 
-{id:"wonders",q:"Name one of the Seven Wonders of the Ancient World",t:{
- 10:["Great Pyramid of Giza|great pyramid|pyramids|pyramids of giza|pyramid of giza|giza"],
- 25:["Hanging Gardens of Babylon|hanging gardens","Colossus of Rhodes|colossus"],
- 50:["Lighthouse of Alexandria|pharos|pharos of alexandria|lighthouse","Statue of Zeus at Olympia|statue of zeus"],
- 75:["Temple of Artemis at Ephesus|temple of artemis|artemision","Mausoleum at Halicarnassus|mausoleum|mausoleum of halicarnassus"]},
-nope:{"great wall of china":"On the 2007 New Seven Wonders list, not the ancient one.","great wall":"On the 2007 New Seven Wonders list, not the ancient one.","colosseum":"On the 2007 New Seven Wonders list, not the ancient one.","petra":"On the 2007 New Seven Wonders list, not the ancient one.","machu picchu":"On the 2007 New Seven Wonders list, not the ancient one.","taj mahal":"On the 2007 New Seven Wonders list, not the ancient one.","stonehenge":"Not one of the ancient seven.","parthenon":"Not one of the ancient seven.","sphinx":"Not one of the ancient seven.","great sphinx":"Not one of the ancient seven."}},
+{id:"wonders",q:"Name a Wonder of the World, ancient or modern",t:{
+ 10:["Great Pyramid of Giza|great pyramid|pyramids|pyramids of giza|pyramid of giza|giza","Great Wall of China|great wall","Colosseum|coliseum|roman colosseum"],
+ 25:["Taj Mahal","Machu Picchu","Hanging Gardens of Babylon|hanging gardens","Colossus of Rhodes|colossus","Petra"],
+ 50:["Christ the Redeemer|cristo redentor","Chichén Itzá|chichen itza","Lighthouse of Alexandria|pharos|pharos of alexandria","Statue of Zeus at Olympia|statue of zeus","Panama Canal","Empire State Building","Golden Gate Bridge"],
+ 75:["Temple of Artemis at Ephesus|temple of artemis|artemision","Mausoleum at Halicarnassus|mausoleum|mausoleum of halicarnassus","Channel Tunnel|chunnel","CN Tower"],
+ 100:["Itaipu Dam|itaipu","Delta Works|north sea protection works|zuiderzee works"]},
+nope:{"stonehenge":"Not on the ancient list or either modern list.","parthenon":"Not on the ancient list or either modern list.","sphinx":"Not on the ancient list or either modern list.","great sphinx":"Not on the ancient list or either modern list.","eiffel tower":"Not on the ancient list or either modern list.","statue of liberty":"A 2007 finalist, but not chosen.","angkor wat":"A 2007 finalist, but not chosen.","alhambra":"A 2007 finalist, but not chosen.","sydney opera house":"A 2007 finalist, but not chosen.","hagia sophia":"A 2007 finalist, but not chosen.","mount rushmore":"Not on the ancient list or either modern list.","grand canyon":"A natural wonder, not on these lists."}},
 
 {id:"revolution",q:"Name a political revolution that began before 1950",t:{
  10:["French Revolution|french","American Revolution|american"],
