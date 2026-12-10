@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bedrock: History Dig</title>
+<title>Ancient Exploration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&family=Figtree:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -86,7 +86,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .count{font-size:14px;color:var(--mute)}
 </style>
 <header>
-  <h1>Bedrock</h1>
+  <h1>Ancient Exploration</h1>
   <p>Five history prompts. Name a correct answer in 25 seconds. The rarer it is, the deeper you dig.</p>
 </header>
 <main>
@@ -171,18 +171,36 @@ function pick(seed){const r=rng(seed),idx=P.map((_,i)=>i);for(let i=idx.length-1
 // Prompts used near the end of one cycle go to the back of the next. A prompt with a "since" date only joins
 // cycles that start on or after that date, so adding prompts never reshuffles the cycle in progress.
 const EPOCH=new Date(2026,11,1),CYC=[];
+// Days on which a fresh cycle starts early, so newly added prompts join right away. (2026-12-10 = day 9)
+const RESTARTS=[9];
+const LAUNCH=8; // first day anyone played (2026-12-09); earlier days don't count as recent
 const dayOf=d=>Math.max(0,Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5));
 const sinceDay=p=>{if(!p.since)return 0;const [y,m,d]=String(p.since).split('-').map(Number);return dayOf(new Date(y,m-1,d))};
 function dayIndex(){return dayOf(new Date())}
 function cycleAt(day){
   for(;;){const last=CYC[CYC.length-1];if(last&&day<last.start+last.per)break;
-    const c=CYC.length,start=last?last.start+last.per:0,r=rng(7919*(c+1));
+    const start=last?last.start+last.per:0;
+    const c=CYC.length,r=rng(7919*(c+1));
     const o=P.map((_,i)=>i).filter(i=>sinceDay(P[i])<=start);
     for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
     let order=o;
-    if(last){const tail=Math.ceil(last.per/2),recent=new Set(last.order.slice((last.per-tail)*ROUND,last.per*ROUND));
+    if(last){let recent;
+      if(start<=LAUNCH){const tail=Math.ceil(last.per/2);recent=new Set(last.order.slice((last.per-tail)*ROUND,last.per*ROUND))}  // original rule, keeps launch-day digs unchanged
+      else{const K=Math.ceil(Math.floor(o.length/ROUND)/2);recent=new Set();for(let d=Math.max(LAUNCH,start-K);d<start;d++)dailyPicks(d).forEach(i=>recent.add(i))}
       order=[...o.filter(i=>!recent.has(i)),...o.filter(i=>recent.has(i))]}
-    CYC.push({start,per:Math.max(1,Math.floor(o.length/ROUND)),order})}
+    if(start>LAUNCH){  // spread topics: no two prompts with the same topic on one day
+      const rest=order.slice(),seq=[];
+      let prev=new Set();  // also try to avoid yesterday's topics
+      while(rest.length){const day=new Set();for(let k=0;k<ROUND&&rest.length;k++){const t=i=>P[i].topic||'#'+i;let j=rest.findIndex(i=>!day.has(t(i))&&!prev.has(t(i)));if(j<0)j=rest.findIndex(i=>!day.has(t(i)));if(j<0)j=0;const i=rest.splice(j,1)[0];day.add(t(i));seq.push(i)}prev=day}
+      // repair any leftover clashes (usually at the end of a cycle) by swapping with another day
+      const tp=i=>P[i].topic||'#'+i,days=[];for(let k=0;k<seq.length;k+=ROUND)days.push(seq.slice(k,k+ROUND));
+      const ok=(day,skip,t)=>!day.some((i,n)=>n!==skip&&tp(i)===t);
+      for(let a=0;a<days.length;a++)for(let x=0;x<days[a].length;x++){if(ok(days[a],x,tp(days[a][x])))continue;
+        swap:for(let b=days.length-1;b>=0;b--){if(b===a)continue;for(let y=0;y<days[b].length;y++){const ix=days[a][x],iy=days[b][y];
+          if(ok(days[a],x,tp(iy))&&ok(days[b],y,tp(ix))){days[a][x]=iy;days[b][y]=ix;break swap}}}}
+      order=days.flat()}
+    let per=Math.max(1,Math.floor(o.length/ROUND));const nr=RESTARTS.find(d=>d>start);if(nr!=null&&start+per>nr)per=nr-start;
+    CYC.push({start,per,order})}
   return CYC.find(x=>day>=x.start&&day<x.start+x.per)}
 function dailyPicks(day=dayIndex()){const cy=cycleAt(day),k=day-cy.start;return cy.order.slice(k*ROUND,(k+1)*ROUND)}
 const KEY='strata-daily-'+today();
@@ -485,7 +503,7 @@ function finish(m,typed){clearInterval(timer);const p=P[S.order[S.i]];
   $('next').focus();$('next').onclick=()=>{S.i++;if(last)end();else ask()}}
 
 function shareText(){const pl=asPlay();
-  const tot=totalOf(pl);const ft=finalTier(tot);return `Bedrock ${S.mode==='daily'?'#'+digNo():'Practice'} · ${tot} pts · ${ERAS[ft]} layer\n${S.res.map((_,i)=>EMO[scoreOf(pl,i).tier]).join('')}`}
+  const tot=totalOf(pl);const ft=finalTier(tot);return `Ancient Exploration ${S.mode==='daily'?'#'+digNo():'Practice'} · ${tot} pts · ${ERAS[ft]} layer\n${S.res.map((_,i)=>EMO[scoreOf(pl,i).tier]).join('')}`}
 
 function end(){view='end';card.classList.remove('scene-on');lastFt=null;
   if(S.mode==='daily'&&!S.saved){S.id=S.id||Store.playId();if(S.id)S.saved=true;save(S);
