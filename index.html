@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strata: History Dig</title>
+<title>Bedrock: History Dig</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,800&family=Figtree:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a game — earthy, a little dramatic, tactile.
    IDEA: an archaeological trench section; each answer is a layer you dig.
@@ -32,7 +32,7 @@ main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);min-height:440px;display:flex;flex-direction:column;gap:16px}
 .meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;flex-wrap:wrap}
-.q{font-size:clamp(26px,3.6vw,36px)}
+.q{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:700;font-size:clamp(26px,3.6vw,36px);line-height:1.15;letter-spacing:.005em}
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left;transition:background .3s}
 .bar.low i{background:var(--bad)}
@@ -86,7 +86,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .count{font-size:14px;color:var(--mute)}
 </style>
 <header>
-  <h1>Strata</h1>
+  <h1>Bedrock</h1>
   <p>Five history prompts. Name a correct answer in 25 seconds. The rarer it is, the deeper you dig.</p>
 </header>
 <main>
@@ -408,7 +408,7 @@ function start(mode){const seed=mode==='daily'?today():Math.floor(Math.random()*
 
 function drawTrench(fresh){const L=[],pl=S&&asPlay();for(let i=0;i<ROUND;i++){const r=S&&S.res[i];
   if(!r)L.push(`<div class="layer empty"><span>${i+1}</span><span>·</span></div>`);
-  else{const sc=scoreOf(pl,i);L.push(`<div class="layer t${sc.tier}${fresh&&i===S.res.length-1?' new':''}"><span class="nm">${i+1} · ${esc(r.disp||'No find')}</span>${sc.tier===100&&!sc.bonus?FOSSIL:`<span>${sc.tier?TIERS[sc.tier]+' · '+sc.pts:'0'}</span>`}</div>`)}}
+  else{const sc=scoreOf(pl,i);L.push(`<div class="layer t${sc.tier}${fresh&&i===S.res.length-1?' new':''}"><span class="nm">${i+1} · ${esc(r.disp||'No find')}</span><span>${sc.tier?TIERS[sc.tier]+' · '+sc.pts:'0'}</span></div>`)}}
   $('layers').innerHTML=L.join('');$('total').textContent=S?totalOf(pl):0;
   const today_=Store.plays.filter(p=>p.date===today()).length;
   $('grp').textContent=Store.db?`Group mode · ${today_} played today`:''}
@@ -484,7 +484,7 @@ function finish(m,typed){clearInterval(timer);const p=P[S.order[S.i]];
   $('next').focus();$('next').onclick=()=>{S.i++;if(last)end();else ask()}}
 
 function shareText(){const pl=asPlay();
-  const tot=totalOf(pl);return `Strata ${S.mode==='daily'?'Dig #'+digNo():'Practice'} · ${tot} pts · ${ERAS[finalTier(tot)]} layer\n${S.res.map((_,i)=>EMO[scoreOf(pl,i).tier]).join('')}`}
+  const tot=totalOf(pl);const ft=finalTier(tot);return `Bedrock ${S.mode==='daily'?'#'+digNo():'Practice'} · ${tot} pts · ${ERAS[ft]} layer\n${S.res.map((_,i)=>EMO[scoreOf(pl,i).tier]).join('')}`}
 
 function end(){view='end';card.classList.remove('scene-on');lastFt=null;
   if(S.mode==='daily'&&!S.saved){S.id=S.id||Store.playId();if(S.id)S.saved=true;save(S);
