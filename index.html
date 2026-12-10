@@ -145,6 +145,7 @@ const STOP=/^(the|house of|von|battle of|siege of|treaty of|peace of|congress of
 const TAIL=/ (empire|dynasty|caliphate|sultanate|kingdom|family|house|clan)$/;
 function norm(s){let x=s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
   x=x.replace(/ (\d{1,2})$/,(m,d)=>+d>=1&&+d<=20?' '+['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv','xvi','xvii','xviii','xix','xx'][d-1]:m);
+  x=x.replace(/ (the|a) /g,' ');
   let y;do{y=x;x=x.replace(STOP,'').replace(TAIL,'')}while(x!==y);return x}
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
 const RN=/ (i|ii|iii|iv|v|vi|vii|viii|ix|x)$/;
