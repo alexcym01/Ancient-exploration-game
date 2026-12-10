@@ -120,15 +120,17 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .note{color:var(--mute);font-size:14px;margin:12px 0 0}
 </style>
 <section class="ladder">
-  <h2>Rarity layers</h2>
+  <h2>Rarity tiers</h2>
   <div class="tiers" id="tiers"></div>
-  <p class="note">Each answer starts at a hand-set layer. With a shared database connected, layers shift toward how often your group actually gives each answer, and naming something no friend said that day adds 20 points.</p>
+  <h2 style="margin-top:22px">How deep your dig goes</h2>
+  <div class="tiers" id="eras"></div>
+  <p class="note">Each answer earns a rarity tier, from Student to True Adventurer. Your total score sets how deep your dig goes, from the Contemporary layer down to Pre-History. Each answer starts at a hand-set tier.</p>
 </section>
 
 <script src="questions.js"></script>
 <script>
 {
-const TIERS={10:'Contemporary',25:'Renaissance',50:'Medieval',75:'Ancient',100:'Pre-History'};
+const TIERS={10:'Student',25:'Scholar',50:'Professor',75:'Explorer',100:'True Adventurer'};
 const TIP={10:'Common',25:'Uncommon',50:'Rare',75:'Elusive',100:'A true wonder!'};
 // older data used six tiers; map them onto the five eras
 const TMAP={10:10,15:25,30:25,60:50,85:75,25:25,50:50,75:75,100:100},nt=t=>TMAP[t]??75;
@@ -139,8 +141,8 @@ const ROUND=5,SECS=25;
 const P=Array.isArray(window.QUESTIONS)?window.QUESTIONS:[];   // the question bank lives in questions.js
 
 // ---- matching
-const STOP=/^(the|battle of|siege of|treaty of|peace of|congress of|convention of|fall of|king|queen|emperor|empress|pharaoh|president|saint|st|uss|hms|rms|css|ss|nao|sir|general) /;
-const TAIL=/ (empire|dynasty|caliphate|sultanate|kingdom)$/;
+const STOP=/^(the|house of|von|battle of|siege of|treaty of|peace of|congress of|convention of|fall of|king|queen|emperor|empress|pharaoh|president|saint|st|uss|hms|rms|css|ss|nao|sir|general) /;
+const TAIL=/ (empire|dynasty|caliphate|sultanate|kingdom|family|house|clan)$/;
 function norm(s){let x=s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
   x=x.replace(/ (\d{1,2})$/,(m,d)=>+d>=1&&+d<=20?' '+['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv','xvi','xvii','xviii','xix','xx'][d-1]:m);
   let y;do{y=x;x=x.replace(STOP,'').replace(TAIL,'')}while(x!==y);return x}
@@ -153,7 +155,10 @@ function match(p,raw){const n=norm(raw);if(!n)return null;const keys=index(p);
   let best=null,bd=9;const rn=(n.match(RN)||[])[1];
   for(const o of keys){const orn=(o.k.match(RN)||[])[1];if((rn||orn)&&rn!==orn)continue;
     const lim=n.length>=9?2:n.length>=5?1:0;if(!lim)continue;const d=lev(n,o.k);if(d<=lim&&d<bd){bd=d;best=o}}
-  return best}
+  if(best)return best;
+  const toks=' '+n.split(' ').map(w=>w.replace(/s$/,'')).join(' ')+' ',hits=new Set(),found=[];
+  for(const o of keys)if(o.k.length>=6&&(' '+n+' ').includes(' '+o.k+' ')||o.k.length>=6&&toks.includes(' '+o.k+' ')){if(!hits.has(o.disp)){hits.add(o.disp);found.push(o)}}
+  return found.length===1?found[0]:null}
 
 // ---- daily seed
 function today(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
@@ -162,19 +167,23 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 function pick(seed){const r=rng(seed),idx=P.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return idx.slice(0,ROUND)}
 // ---- daily schedule with no repeats
 // The bank is shuffled into a cycle; each day takes the next ROUND prompts, so nothing repeats within a cycle.
-// Prompts used near the end of one cycle are moved to the back of the next, so they can't come straight back.
-const EPOCH=new Date(2026,11,1),CYC=new Map();
-function dayIndex(){const d=new Date();return Math.max(0,Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5))}
-function cycleOrder(c){if(CYC.has(c))return CYC.get(c);
-  const r=rng(7919*(c+1)),o=P.map((_,i)=>i);
-  for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
-  let res=o;
-  if(c>0){const per=Math.floor(P.length/ROUND),prev=cycleOrder(c-1),tail=Math.ceil(per/2);
-    const recent=new Set(prev.slice((per-tail)*ROUND,per*ROUND));
-    res=[...o.filter(i=>!recent.has(i)),...o.filter(i=>recent.has(i))]}
-  CYC.set(c,res);return res}
-function dailyPicks(day=dayIndex()){const per=Math.max(1,Math.floor(P.length/ROUND)),c=Math.floor(day/per),k=day%per;
-  return cycleOrder(c).slice(k*ROUND,(k+1)*ROUND)}
+// Prompts used near the end of one cycle go to the back of the next. A prompt with a "since" date only joins
+// cycles that start on or after that date, so adding prompts never reshuffles the cycle in progress.
+const EPOCH=new Date(2026,11,1),CYC=[];
+const dayOf=d=>Math.max(0,Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5));
+const sinceDay=p=>{if(!p.since)return 0;const [y,m,d]=String(p.since).split('-').map(Number);return dayOf(new Date(y,m-1,d))};
+function dayIndex(){return dayOf(new Date())}
+function cycleAt(day){
+  for(;;){const last=CYC[CYC.length-1];if(last&&day<last.start+last.per)break;
+    const c=CYC.length,start=last?last.start+last.per:0,r=rng(7919*(c+1));
+    const o=P.map((_,i)=>i).filter(i=>sinceDay(P[i])<=start);
+    for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+    let order=o;
+    if(last){const tail=Math.ceil(last.per/2),recent=new Set(last.order.slice((last.per-tail)*ROUND,last.per*ROUND));
+      order=[...o.filter(i=>!recent.has(i)),...o.filter(i=>recent.has(i))]}
+    CYC.push({start,per:Math.max(1,Math.floor(o.length/ROUND)),order})}
+  return CYC.find(x=>day>=x.start&&day<x.start+x.per)}
+function dailyPicks(day=dayIndex()){const cy=cycleAt(day),k=day-cy.start;return cy.order.slice(k*ROUND,(k+1)*ROUND)}
 const KEY='strata-daily-'+today();
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
 const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
@@ -300,10 +309,98 @@ const SC=(()=>{
   const F={0:c0,10:c10,25:c25,50:c50,75:c75,100:c100},cache={};
   return t=>cache[t]||(cache[t]=(F[t]||c0)())
 })();
-const RANK={10:['Headline Reader','You kept to the well-trodden ground. Try the answers others skip.'],25:['Scholar','A solid dig through familiar centuries.'],50:['Chronicler','You reached the medieval layer. Real depth.'],75:['Oracle','Deep cuts all round. Few players dig this far.'],100:['Keeper of Deep Time','Answers almost nobody finds. A true wonder.']};
-function finalTier(total){const avg=total/ROUND;return avg>=70?100:avg>=48?75:avg>=28?50:avg>=15?25:10}
+// ---- rarity scenes: one per tier, shown behind each round's result (0 = no find uses the empty trench)
+const SCT=(()=>{
+  const W=800,H=450,R=a=>{let s=a;return()=>(s=(s*16807)%2147483647)/2147483647};
+  const grad=(id,stops,h)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}">${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  const wrap=(defs,body)=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+  // a hiker seen from the side or back: hat, pack, walking stick
+  const person=(x,y,s,f,back)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}">
+    <ellipse cx="0" cy="-118" rx="22" ry="5"/><rect x="-11" y="-132" width="22" height="15" rx="4"/><circle cx="0" cy="-104" r="11"/>
+    <path d="M-14 -92 Q0 -98 14 -92 L18 -40 L-18 -40Z"/>${back?'':'<rect x="-30" y="-92" width="18" height="40" rx="5"/>'}
+    <path d="M-16 -42 L-22 0 L-12 0 L-4 -36 L4 -36 L14 0 L24 0 L16 -42Z"/>
+    ${back?'<rect x="-14" y="-88" width="28" height="36" rx="6" opacity=".85"/>':'<path d="M14 -80 L40 -52" stroke="'+f+'" stroke-width="5" stroke-linecap="round"/><path d="M40 -52 L46 2" stroke="'+f+'" stroke-width="3"/>'}</g>`;
 
-$('tiers').innerHTML=Object.keys(TIERS).map(t=>`<div class="tier t${t}"><div class="scene">${SC(+t)}</div><div class="scrim"></div><b>${TIERS[t]} · ${t}</b><span>${TIP[t]}</span></div>`).join('');
+  // Student: an open book on a desk under a lamp
+  function t10(){let lines='';for(let i=0;i<9;i++){lines+=`<path d="M${268+i*2} ${250+i*15} Q330 ${244+i*15} 392 ${252+i*15}" stroke="#b8a888" stroke-width="2" fill="none"/><path d="M${408} ${252+i*15} Q470 ${244+i*15} ${532-i*2} ${250+i*15}" stroke="#b8a888" stroke-width="2" fill="none"/>`}
+    return wrap(grad('t1w',[[0,'#2c3e50'],[1,'#4a5a6a']])+'<radialGradient id="t1l" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient>'+grad('t1d',[[0,'#8a5a36'],[1,'#5a3a22']]),
+      `<rect width="${W}" height="${H}" fill="url(#t1w)"/><rect x="560" y="40" width="170" height="130" fill="#3b4d5f"/><rect x="570" y="50" width="150" height="110" fill="#1d2b3a"/><circle cx="680" cy="80" r="14" fill="#f4e8c1"/>
+      <rect y="300" width="${W}" height="150" fill="url(#t1d)"/><rect y="300" width="${W}" height="8" fill="#a8744a"/>
+      <ellipse cx="400" cy="250" rx="330" ry="200" fill="url(#t1l)"/>
+      <path d="M150 60 L230 60 L250 110 L130 110Z" fill="#c0392b"/><rect x="186" y="110" width="8" height="160" fill="#2b2b2b"/><ellipse cx="190" cy="300" rx="44" ry="10" fill="#2b2b2b"/>
+      <path d="M250 245 Q330 228 400 248 Q470 228 550 245 L560 390 Q470 372 400 392 Q330 372 240 390Z" fill="#6b3e26"/>
+      <path d="M260 240 Q330 222 400 240 L400 380 Q330 362 258 378Z" fill="#f6efdf"/><path d="M400 240 Q470 222 540 240 L542 378 Q470 362 400 380Z" fill="#ece3cf"/>${lines}
+      <rect x="398" y="238" width="4" height="144" fill="#d8ccb2"/>
+      <rect x="580" y="340" width="150" height="10" rx="5" fill="#e8b84a" transform="rotate(-12 655 345)"/><path d="M574 368 l-14 6 l12 8z" fill="#f2d2a0" transform="rotate(-12 655 345)"/>
+      <rect x="600" y="250" width="56" height="64" rx="6" fill="#d9e2ea"/><path d="M656 266 q22 4 0 30" stroke="#d9e2ea" stroke-width="7" fill="none"/><ellipse cx="628" cy="252" rx="26" ry="6" fill="#5a3a22"/>
+      <rect x="70" y="330" width="120" height="22" fill="#2e6f8e"/><rect x="80" y="308" width="104" height="22" fill="#b5532e"/><rect x="74" y="286" width="112" height="22" fill="#4d6b37"/>`)}
+
+  // Scholar: a library of tall shelves, a ladder and window light
+  function t25(){const r=R(5),cols=['#7a2e2e','#2e4a7a','#3e6b3a','#8a6a2a','#5a3a6a','#a0522d','#2f5f5f','#6b4a33'];let sh='';
+    for(const [x0,x1] of [[20,300],[500,780]])for(let y=60;y<390;y+=66){sh+=`<rect x="${x0}" y="${y+56}" width="${x1-x0}" height="10" fill="#4a2e1c"/>`;
+      let x=x0+6;while(x<x1-14){const w=10+r()*12,h=36+r()*18;sh+=`<rect x="${x}" y="${y+56-h}" width="${w}" height="${h}" fill="${cols[Math.floor(r()*cols.length)]}"/><rect x="${x+2}" y="${y+60-h}" width="${w-4}" height="3" fill="#e8d49a" opacity=".6"/>`;x+=w+1+(r()>.9?14:0)}}
+    return wrap(grad('t2w',[[0,'#3a2418'],[1,'#22150e']])+'<linearGradient id="t2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>',
+      `<rect width="${W}" height="${H}" fill="url(#t2w)"/><rect x="0" y="40" width="320" height="360" fill="#2a1a10"/><rect x="480" y="40" width="320" height="360" fill="#2a1a10"/>${sh}
+      <path d="M340 380 L340 120 Q400 40 460 120 L460 380Z" fill="#9fb7c9"/><path d="M340 380 L340 120 Q400 40 460 120 L460 380Z" fill="none" stroke="#4a2e1c" stroke-width="10"/><line x1="400" y1="70" x2="400" y2="380" stroke="#4a2e1c" stroke-width="6"/><line x1="340" y1="240" x2="460" y2="240" stroke="#4a2e1c" stroke-width="6"/>
+      <path d="M340 380 L460 380 L620 ${H} L180 ${H}Z" fill="url(#t2b)"/>
+      <g stroke="#8a5a36" stroke-width="7"><line x1="250" y1="60" x2="300" y2="${H}"/><line x1="200" y1="60" x2="250" y2="${H}"/></g>${[0,1,2,3,4,5].map(i=>`<line x1="${206+i*9}" y1="${110+i*58}" x2="${256+i*9}" y2="${110+i*58}" stroke="#8a5a36" stroke-width="6"/>`).join('')}
+      <rect x="0" y="400" width="${W}" height="50" fill="#5a3a22"/><rect x="520" y="372" width="200" height="16" fill="#6b4226"/><rect x="535" y="388" width="10" height="40" fill="#4a2e1c"/><rect x="695" y="388" width="10" height="40" fill="#4a2e1c"/>
+      <circle cx="660" cy="340" r="10" fill="#ffd77a"/><path d="M650 350 L670 350 L664 372 L656 372Z" fill="#c9a24a"/>`)}
+
+  // Professor: a university building with columns and a clock tower
+  function t50(){const col=(x)=>`<rect x="${x}" y="215" width="20" height="130" fill="#ece6da"/><rect x="${x}" y="215" width="6" height="130" fill="#fffaf0"/><rect x="${x-4}" y="208" width="28" height="9" fill="#d6cdbd"/>`;
+    const tree=(x,s)=>`<g transform="translate(${x} 360) scale(${s})"><rect x="-6" y="-40" width="12" height="44" fill="#4a3424"/><circle cx="0" cy="-70" r="40" fill="#2f5a2a"/><circle cx="-24" cy="-52" r="28" fill="#3a6b33"/><circle cx="22" cy="-56" r="30" fill="#25481f"/></g>`;
+    let win='';for(const x of [150,190,560,600])for(const y of [230,290])win+=`<rect x="${x}" y="${y}" width="24" height="38" rx="12" fill="#2b3a52"/>`;
+    return wrap(grad('t3s',[[0,'#5b8fc7'],[1,'#cfe3f2']]),
+      `<rect width="${W}" height="${H}" fill="url(#t3s)"/><g fill="#fff" opacity=".8"><ellipse cx="140" cy="80" rx="70" ry="16"/><ellipse cx="660" cy="60" rx="90" ry="18"/></g>
+      <rect x="370" y="70" width="60" height="140" fill="#c9b79a"/><rect x="370" y="70" width="14" height="140" fill="#ddcfb5"/><path d="M362 70 L400 22 L438 70Z" fill="#5a6a7a"/><circle cx="400" cy="110" r="18" fill="#f5f0e4" stroke="#5a4a3a" stroke-width="3"/><path d="M400 110 L400 98 M400 110 L409 114" stroke="#2b2b2b" stroke-width="3"/>
+      <rect x="120" y="200" width="560" height="160" fill="#c9b79a"/><rect x="120" y="200" width="560" height="10" fill="#ddcfb5"/>${win}
+      <path d="M268 208 L400 150 L532 208Z" fill="#ddd3c0"/><path d="M290 200 L400 160 L510 200Z" fill="#c9b79a"/>
+      ${[278,320,362,418,460,502].map(col).join('')}<rect x="372" y="290" width="56" height="70" rx="28" fill="#3a2a1e"/>
+      ${[0,1,2].map(i=>`<rect x="${250-i*14}" y="${345+i*10}" width="${300+i*28}" height="10" fill="${i%2?'#d6cdbd':'#e6dfd0'}"/>`).join('')}
+      <rect y="372" width="${W}" height="78" fill="#5f8f45"/><path d="M360 372 L440 372 L520 ${H} L280 ${H}Z" fill="#d9cfb8"/>
+      ${tree(70,1.1)}${tree(730,1.2)}${tree(640,.8)}${tree(160,.75)}
+      <rect x="389" y="22" width="22" height="3" fill="#2b2b2b" transform="rotate(-8 400 22)"/>`)}
+
+  // Explorer: a trekker pushing through jungle, light through the canopy
+  function t75(){const r=R(17);let leaves='';
+    const leaf=(x,y,s,a,c)=>`<path d="M0 0 Q30 -14 60 0 Q30 14 0 0Z" fill="${c}" transform="translate(${x} ${y}) rotate(${a}) scale(${s})"/>`;
+    for(let i=0;i<70;i++)leaves+=leaf(r()*W,r()*170,1+r()*1.6,r()*360,['#1e4a23','#2a5e2c','#173d1c'][i%3]);
+    let front='';for(let i=0;i<40;i++){const x=r()<.5?r()*220:580+r()*220;front+=leaf(x,230+r()*220,1.4+r()*1.8,r()*360,['#0f2e13','#163a19','#1d4a20'][i%3])}
+    return wrap(grad('t4s',[[0,'#0f2a17'],[.5,'#2f6b3a'],[1,'#1b3d20']])+'<linearGradient id="t4r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".55"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient>',
+      `<rect width="${W}" height="${H}" fill="url(#t4s)"/>
+      ${[[340,0,420,0,300,450],[470,0,520,0,520,450],[560,0,600,0,690,450]].map(([a,b,c,d,e,f])=>`<path d="M${a} ${b} L${c} ${d} L${e+40} ${f} L${e-60} ${f}Z" fill="url(#t4r)"/>`).join('')}
+      ${[90,250,610,720].map((x,i)=>`<rect x="${x}" y="0" width="${18+i*4}" height="${H}" fill="#2a1d12"/><rect x="${x}" y="0" width="5" height="${H}" fill="#4a3424"/>`).join('')}
+      ${leaves}<g stroke="#2f5a2a" stroke-width="4" fill="none"><path d="M120 0 Q150 120 110 230"/><path d="M640 0 Q600 150 650 260"/><path d="M300 0 Q330 90 290 160"/></g>
+      <path d="M0 380 Q200 350 400 372 T800 360 L800 ${H} L0 ${H}Z" fill="#3a2a17"/><path d="M260 ${H} Q380 380 420 372 Q460 380 520 ${H}Z" fill="#5a4024"/>
+      ${person(410,380,1.05,'#141a12')}${front}`)}
+
+  // True Adventurer: a lone figure looks out over an overgrown temple in the mist
+  function t100(){const r=R(23);let canopy='';for(let i=0;i<60;i++)canopy+=`<circle cx="${r()*W}" cy="${300+r()*80}" r="${18+r()*26}" fill="${['#24432a','#1d3a24','#2d5131'][i%3]}"/>`;
+    let vines='';for(let i=0;i<14;i++){const x=330+r()*170,y=120+r()*120;vines+=`<path d="M${x} ${y} q${-6+r()*12} 20 ${-4+r()*8} ${30+r()*30}" stroke="#2f6b33" stroke-width="4" fill="none"/>`}
+    const step=(i)=>{const w=260-i*44,y=310-i*42;return`<rect x="${410-w/2}" y="${y}" width="${w}" height="42" fill="${i%2?'#6f6a5a':'#7d7766'}"/><rect x="${410-w/2}" y="${y}" width="${w}" height="6" fill="#9a9480"/><rect x="${410+w/2-30}" y="${y}" width="30" height="42" fill="#5a5547"/>`};
+    return wrap(grad('t5s',[[0,'#f2a65a'],[.45,'#f7d49a'],[1,'#c9d6c0']])+'<linearGradient id="t5m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9efe2" stop-opacity="0"/><stop offset="1" stop-color="#e9efe2" stop-opacity=".85"/></linearGradient>',
+      `<rect width="${W}" height="${H}" fill="url(#t5s)"/><circle cx="600" cy="120" r="54" fill="#fff0c8" opacity=".9"/>
+      <path d="M0 260 L120 200 L240 240 L380 180 L520 230 L660 190 L800 230 L800 330 L0 330Z" fill="#8aa08a" opacity=".6"/>
+      ${[0,1,2,3,4].map(step).join('')}<rect x="380" y="98" width="60" height="44" fill="#7d7766"/><path d="M372 98 L410 74 L448 98Z" fill="#6f6a5a"/><rect x="398" y="114" width="24" height="28" fill="#2b2a24"/>
+      <rect x="395" y="142" width="30" height="210" fill="#6a6555" opacity=".5"/>${vines}
+      <g fill="#2d5131"><circle cx="320" cy="290" r="26"/><circle cx="505" cy="250" r="22"/><circle cx="470" cy="180" r="14"/><circle cx="350" cy="210" r="16"/></g>
+      <rect y="300" width="${W}" height="80" fill="url(#t5m)"/>${canopy}
+      <path d="M0 ${H} L0 360 Q90 330 180 352 L230 ${H}Z" fill="#2a2418"/><path d="M0 360 Q90 330 180 352" stroke="#4a3e2a" stroke-width="5" fill="none"/>
+      ${person(110,350,.95,'#16130e',true)}`)}
+
+  const F={10:t10,25:t25,50:t50,75:t75,100:t100},cache={};
+  return t=>t?(cache[t]||(cache[t]=F[t]())):SC(0)
+})();
+const ERAS={10:'Contemporary',25:'Renaissance',50:'Medieval',75:'Ancient',100:'Pre-History'};
+const ERA_BLURB={10:'You kept to the well-trodden ground. Try the answers others skip.',25:'A solid dig down through the centuries.',50:'You reached the medieval layer. Real depth.',75:'Deep cuts all round. Few players dig this far.',100:'Answers almost nobody finds. A true wonder.'};
+
+// final rank from the dig's total score
+const RANK_AT={100:350,75:250,50:150,25:75};
+function finalTier(total){for(const t of [100,75,50,25])if(total>=RANK_AT[t])return t;return 10}
+
+$('tiers').innerHTML=Object.keys(TIERS).map(t=>`<div class="tier t${t}"><div class="scene">${SCT(+t)}</div><div class="scrim"></div><b>${TIERS[t]} · ${t}</b><span>${TIP[t]}</span></div>`).join('');
+$('eras').innerHTML=Object.keys(ERAS).map(t=>`<div class="tier t${t}"><div class="scene">${SC(+t)}</div><div class="scrim"></div><b>${ERAS[t]}</b><span>${+t===10?'Under '+RANK_AT[25]:RANK_AT[t]+'+'} points</span></div>`).join('');
 let S=null,timer=null,view='intro',lastFt=null;
 function start(mode){const seed=mode==='daily'?today():Math.floor(Math.random()*1e9);
   S={mode,id:mode==='daily'?Store.playId():null,date:mode==='daily'?today():null,order:mode==='daily'?dailyPicks():pick(seed),i:0,res:[]};
@@ -378,7 +475,7 @@ function finish(m,typed){clearInterval(timer);const p=P[S.order[S.i]];
   const last=S.i===ROUND-1;
   const why=sc.N?`${sc.c?`Your group has given it ${sc.c} of ${sc.N} times`:`No one in your group has given it (${sc.N} answers so far)`}.`:(r.live?'Verified live; rarity is an estimate.':'');
   card.classList.add('scene-on');
-  card.innerHTML=`<div class="scene">${SC(m?sc.tier:0)}</div><div class="scrim"></div><div class="meta"><span>Prompt ${S.i+1} of ${ROUND}</span><span>${m?'You dug into the '+TIERS[sc.tier]+' layer':'Time\'s up'}</span></div>
+  card.innerHTML=`<div class="scene">${SCT(m?sc.tier:0)}</div><div class="scrim"></div><div class="meta"><span>Prompt ${S.i+1} of ${ROUND}</span><span>${m?'Rarity: '+TIERS[sc.tier]:'Time\'s up'}</span></div>
   <h2 class="q">${esc(p.q)}</h2>
   ${m?`<div class="result t${sc.tier}"><b>+${sc.pts}</b><div><strong>${esc(r.disp)}</strong><small>${TIERS[sc.tier]} (${TIP[sc.tier]})${sc.bonus?' + '+sc.bonus+' unique-today bonus':''}. ${why}</small></div></div>`
      :`<div class="result t0"><b>0</b><div><strong>No find this layer</strong><small>The clock ran out.</small></div></div>`}
@@ -387,7 +484,7 @@ function finish(m,typed){clearInterval(timer);const p=P[S.order[S.i]];
   $('next').focus();$('next').onclick=()=>{S.i++;if(last)end();else ask()}}
 
 function shareText(){const pl=asPlay();
-  const tot=totalOf(pl);return `Strata ${S.mode==='daily'?'Dig #'+digNo():'Practice'} · ${tot} pts · ${RANK[finalTier(tot)][0]}\n${S.res.map((_,i)=>EMO[scoreOf(pl,i).tier]).join('')}`}
+  const tot=totalOf(pl);return `Strata ${S.mode==='daily'?'Dig #'+digNo():'Practice'} · ${tot} pts · ${ERAS[finalTier(tot)]} layer\n${S.res.map((_,i)=>EMO[scoreOf(pl,i).tier]).join('')}`}
 
 function end(){view='end';card.classList.remove('scene-on');lastFt=null;
   if(S.mode==='daily'&&!S.saved){S.id=S.id||Store.playId();if(S.id)S.saved=true;save(S);
@@ -411,8 +508,8 @@ function end(){view='end';card.classList.remove('scene-on');lastFt=null;
   $('pr').onclick=()=>start('practice')}
 
 function paintScore(){if(!$('sc'))return;const pl=asPlay(),tot=totalOf(pl),best=Math.max(0,...S.res.map((_,i)=>scoreOf(pl,i).tier));
-  const ft=finalTier(tot),[title,blurb]=RANK[ft],anim=ft!==lastFt;lastFt=ft;
-  $('sc').innerHTML=`<div class="verdict t${ft}${anim?' anim':''}"><div class="scene">${SC(ft)}</div><div class="scrim"></div><div class="vin"><span class="vk">Your dig reached the ${TIERS[ft]} layer</span><strong class="serif vt">${title}</strong><span>${blurb}</span><div class="vs"><b class="serif">${tot}</b>points · deepest find: ${best?TIERS[best]:'none'}</div></div></div>
+  const ft=finalTier(tot),title=ERAS[ft]+' layer',blurb=ERA_BLURB[ft],anim=ft!==lastFt;lastFt=ft;
+  $('sc').innerHTML=`<div class="verdict t${ft}${anim?' anim':''}"><div class="scene">${SC(ft)}</div><div class="scrim"></div><div class="vin"><span class="vk">Your dig reached the</span><strong class="serif vt">${title}</strong><span>${blurb}</span><div class="vs"><b class="serif">${tot}</b>points · deepest find: ${best?TIERS[best]:'none'}</div></div></div>
   <table><thead><tr><th>Prompt</th><th>Your find</th><th class="n">Pts</th></tr></thead><tbody>
   ${S.res.map((r,i)=>{const sc=scoreOf(pl,i);return`<tr><td>${esc(P[S.order[i]].q)}</td><td>${r.disp?esc(r.disp)+(sc.bonus?' <small>(unique)</small>':''):'—'}</td><td class="n">${sc.pts}</td></tr>`}).join('')}</tbody></table>`;
   $('sh').textContent=shareText()}
