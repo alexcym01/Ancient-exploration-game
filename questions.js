@@ -1,7 +1,9 @@
-// Strata question bank. Add new prompts at the END, each with a unique id. Never reorder or delete:
+// Strata question bank. Add new prompts at the END, each with a unique id. Never reorder:
 // ids link saved results to prompts, and the daily schedule depends on the order.
 // t: answers by points (10 Contemporary, 25 Renaissance, 50 Medieval, 75 Ancient, 100 Pre-History).
 // Each answer is "Display name|alias|alias". nope: tempting wrong answers and why they don't count.
+// since: "YYYY-MM-DD" (optional). Give new prompts tomorrow's date or later so the cycle in progress is never reshuffled.
+// Never delete a prompt: replace it in place instead, or every upcoming day reshuffles.
 window.QUESTIONS=[
 {id:"pres",q:"Name a U.S. president who took office before 1900",t:{
  10:["George Washington|washington","Abraham Lincoln|lincoln|abe lincoln"],
@@ -22,10 +24,10 @@ nope:{"julius caesar":"Dictator, never emperor.","caesar":"Julius Caesar was dic
 {id:"cw",q:"Name a battle of the American Civil War",t:{
  10:["Gettysburg"],
  25:["Antietam|sharpsburg","Bull Run|manassas|first bull run|second bull run","Fort Sumter|sumter","Shiloh|pittsburg landing","Vicksburg"],
- 50:["Fredericksburg","Chancellorsville","Chickamauga","Atlanta","Petersburg","Appomattox|appomattox court house","Chattanooga"],
- 75:["Cold Harbor","The Wilderness|wilderness","Spotsylvania|spotsylvania court house","Franklin","Nashville","Mobile Bay","Fort Donelson","Lookout Mountain","Hampton Roads|monitor and merrimack|monitor vs merrimack","Fort Wagner|battery wagner"],
- 100:["Stones River|murfreesboro","Pea Ridge|elkhorn tavern","Wilson's Creek|wilsons creek","Glorieta Pass","Seven Pines|fair oaks","Malvern Hill","Perryville","Olustee","Cedar Creek","Brandy Station","Monocacy","Fort Pillow","Gaines' Mill|gaines mill","Kennesaw Mountain","Champion Hill","Valverde"]},
-nope:{"yorktown":"Revolutionary War (1781).","bunker hill":"Revolutionary War (1775).","alamo":"Texas Revolution (1836)."}},
+ 50:["Fredericksburg","Chancellorsville","Chickamauga","Atlanta","Petersburg","Appomattox|appomattox court house","Chattanooga","Capture of New Orleans|new orleans","Corinth|siege of corinth"],
+ 75:["Cold Harbor","The Wilderness|wilderness","Spotsylvania|spotsylvania court house","Franklin","Nashville","Mobile Bay","Fort Donelson","Lookout Mountain","Hampton Roads|monitor and merrimack|monitor vs merrimack","Fort Wagner|battery wagner","Yorktown|siege of yorktown 1862","Ball's Bluff|leesburg","Mill Springs|logan's cross roads","Fort Henry","Roanoke Island","Island Number Ten|island no 10|island ten|new madrid","Kernstown","Fort Pulaski","Winchester|third winchester|opequon","Beaver Dam Creek|mechanicsville","Savage's Station","Glendale|frayser's farm","Cedar Mountain","Chantilly|ox hill","Harpers Ferry","South Mountain|boonsboro","Prairie Grove","Chickasaw Bayou","Arkansas Post|fort hindman","Kelly's Ford","Port Gibson","Salem Church","Big Black River Bridge|big black river","Port Hudson|siege of port hudson","Milliken's Bend","Lawrence Massacre|quantrill's raid|lawrence raid","Bristoe Station","Missionary Ridge","Mine Run","Mansfield|sabine cross roads","Pleasant Hill","Yellow Tavern","Resaca","New Market","North Anna","Brice's Crossroads|brice's cross roads","Fort Stevens","Peachtree Creek","Ezra Church","The Crater|crater|battle of the crater","Jonesborough|jonesboro","Fisher's Hill","Allatoona","Westport","Spring Hill","Fort Fisher","Hatcher's Run","Bentonville","Fort Stedman","Five Forks","Sailor's Creek|sayler's creek","Palmito Ranch|palmito hill","Cherbourg|sinking of css alabama|kearsarge and alabama"],
+ 100:["Stones River|murfreesboro","Pea Ridge|elkhorn tavern","Wilson's Creek|wilsons creek","Glorieta Pass","Seven Pines|fair oaks","Malvern Hill","Perryville","Olustee","Cedar Creek","Brandy Station","Monocacy","Fort Pillow","Gaines' Mill|gaines mill","Kennesaw Mountain","Champion Hill","Valverde","Sewell's Point","Aquia Creek","Philippi","Big Bethel","Boonville","Hoke's Run","Carthage","Rich Mountain","Blackburn's Ford","Kessler's Cross Lanes","Hatteras Inlet|hatteras inlet batteries|hatteras","Dry Wood Creek","Carnifex Ferry","Cheat Mountain","Lexington","Blue Mills Landing","Barbourville","Greenbrier River","Santa Rosa Island","Camp Wildcat","Fredericktown","Springfield","Belmont","Ivy Mountain","Round Mountain","Chusto-Talasah","Camp Allegheny","Rowlett's Station","Dranesville","Chustenahlah","Mount Zion Church","Cockpit Point","Hancock","Roan's Tan Yard","Middle Creek","New Bern","Fort Macon","Forts Jackson and St. Philip|fort jackson|fort st philip","South Mills","Williamsburg","Eltham's Landing","McDowell","Drewry's Bluff","Princeton Court House","Front Royal","Hanover Court House","Tranter's Creek","Memphis","Cross Keys","Port Republic","Secessionville","Saint Charles|st charles","Simmon's Bluff","Oak Grove","Garnett's and Golding's Farm|garnetts farm","Tampa","White Oak Swamp","Cotton Plant|hill's plantation","Baton Rouge","Kirksville","Donaldsonville","Independence","Lone Jack","Rappahannock Station","Thoroughfare Gap","Richmond","Munfordville","Shepherdstown","Iuka","Sabine Pass","Newtonia","Saint John's Bluff|st johns bluff","Galveston","Hatchie Bridge","Old Fort Wayne","Georgia Landing","Clark's Mill","Cane Hill","Hartsville","Kinston","White Hall","Goldsborough Bridge","Jackson","Parker's Cross Roads","Hartville","Dover","Fort McAllister","Thompson's Station","Fort Anderson","Vaught's Hill","Brentwood","Washington, North Carolina","Charleston Harbor","Suffolk|siege of suffolk|fort huger","Fort Bisland","Irish Bend","Vermilion Bayou","Cape Girardeau","Grand Gulf","Snyder's Bluff","Day's Gap","Chalk Bluff","Raymond","Plains Store","Lake Providence","Aldie","Middleburg","LaFourche Crossing","Upperville","Hoover's Gap","Goodrich's Landing","Hanover","Cabin Creek","Helena","Williamsport","Corydon","Kock's Plantation","Grimball's Landing","Honey Springs","Buffington Island","Manassas Gap","Salineville","Devil's Backbone","Bayou Fourche","Davis's Cross Roads","Blountville","Stirling's Plantation","Baxter Springs","Blue Springs","Auburn","Fort Brooke","Buckland Mills","Pine Bluff","Wauhatchie","Collierville","Droop Mountain","Campbell's Station","Ringgold Gap","Fort Sanders","Bean's Station","Mossy Creek","Dandridge","Athens","Fair Garden","Morton's Ford","Middle Boggy Depot","Meridian","Okolona","Dalton","Walkerton","Fort DeRussy","Paducah","Elkin's Ferry","Prairie D'Ane","Blair's Landing","Plymouth","Poison Spring","Monett's Ferry","Marks' Mills","Jenkins' Ferry","Albemarle Sound","Port Walthall Junction","Rocky Face Ridge","Swift Creek","Cloyd's Mountain","Chester Station","Cove Mountain","Proctor's Creek","Mansura","Adairsville","Yellow Bayou","Ware Bottom Church","Wilson's Wharf","New Hope Church","Dallas","Pickett's Mill","Haw's Shop","Totopotomoy Creek","Old Church","Piedmont","Old River Lake","Marietta","Cynthiana","Trevilian Station","Lynchburg","Jerusalem Plank Road","Kolb's Farm","Saint Mary's Church","Staunton River Bridge","Sappony Church","Ream's Station","Tupelo","Cool Spring","Rutherford's Farm","Deep Bottom","Folck's Mill","Utoy Creek","Moorefield","Guard Hill","Globe Tavern|weldon railroad","Lovejoy's Station","Summit Point","Smithfield Crossing","Berryville","Fort Davidson|pilot knob","Chaffin's Farm|new market heights","Peebles' Farm","Saltville","Darbytown Road","Tom's Brook","Glasgow","Little Blue River","Byram's Ford","Marais des Cygnes","Mine Creek","Marmiton River","Decatur","Boydton Plank Road","Johnsonville","Bull's Gap","Griswoldville","Columbia","Buck Head Creek","Honey Hill","Waynesboro","Marion","Rivers' Bridge","Wilmington","Natural Bridge","Wyse Fork","Monroe's Cross Roads","Averasborough|averasboro","Spanish Fort","Lewis's Farm","White Oak Road","Dinwiddie Court House","Selma","Sutherland's Station","Namozine Church","Amelia Springs","Rice's Station","High Bridge","Cumberland Church","Appomattox Station","Fort Blakeley","Gloucester Point","Fairfax Court House","Arlington Mills","Pig Point","Cole Camp","Mathias Point","Corrick's Ford","Scary Creek","Mesilla","Lewinsville","Canada Alamosa","Cockle Creek","Head of Passes","Port Royal","Blackwater Creek","Sacramento","Elizabeth City","Stanwix Station","Peralta","Picacho Pass","Whitney's Lane","Tucson","Lewisburg","Pocotaligo","Good's Farm","Nueces","Compton's Ferry","Britton's Lane","Charleston","Crampton's Gap","Raid on Chambersburg|chambersburg","Island Mound","Unison","Van Buren","Yazoo Pass Expedition|yazoo pass","Portland Harbor","Sporting Hill","Carlisle","Hunterstown","Fairfield","Tebbs Bend","Monterey Pass","Funkstown","Wytheville Raid|wytheville","White Sulphur Springs","Bayou Meto|reed's bridge","Cherokee Station","James City","Brown's Ferry","Bayou Bourbeux","Rogersville","Laredo","Salyersville","Calcasieu Pass","Meadow Bridge","Camden Point","Brown's Mill","Fort Smith","Gainesville","Sulphur Creek Trestle","Marianna","Sedalia","St. Albans Raid|st albans","Ladiga","Morristown","Anthony's Hill","Trent's Reach","Broxton Bridge","Aiken","Fort Myers","Morrisville","West Point","Columbus|girard","Munford","Anderson"]},
+nope:{"bunker hill":"Revolutionary War (1775).","alamo":"Texas Revolution (1836)."}},
 
 {id:"ww2",q:"Name a country that fought on the Allied side in World War II",t:{
  10:["United States|usa|us|america","United Kingdom|uk|britain|great britain|england","Soviet Union|ussr|russia|soviets"],
@@ -43,13 +45,13 @@ nope:{"italy":"Axis until 1943, then only a co-belligerent.","germany":"Axis pow
  100:["Merneptah","Pepi II|pepi","Senusret III|senusret|sesostris","Amenemhat III|amenemhat","Taharqa","Psamtik I|psamtik","Thutmose I","Horemheb","Sobekneferu","Den","Mentuhotep II|mentuhotep","Ay","Smenkhkare","Nectanebo II|nectanebo","Khasekhemwy"]},
 nope:{"nefertiti":"Queen consort; whether she ever ruled alone is still debated.","imhotep":"An architect and official, not a pharaoh.","moses":"Not a pharaoh."}},
 
-{id:"henry",q:"Name a queen consort of England or Britain",t:{
- 10:["Anne Boleyn|boleyn","Catherine of Aragon|katherine of aragon|aragon"],
- 25:["Jane Seymour|seymour","Queen Camilla|camilla|camilla parker bowles","Elizabeth Bowes-Lyon|queen mother|elizabeth the queen mother|bowes lyon","Eleanor of Aquitaine|aquitaine"],
- 50:["Anne of Cleves|cleves","Catherine Parr|katherine parr|parr","Catherine Howard|katherine howard|howard","Elizabeth of York","Elizabeth Woodville|woodville","Margaret of Anjou","Mary of Teck|teck","Charlotte of Mecklenburg-Strelitz|queen charlotte|charlotte"],
- 75:["Isabella of France|she wolf of france","Eleanor of Castile","Catherine of Valois","Anne Neville","Philippa of Hainault","Matilda of Flanders","Alexandra of Denmark|queen alexandra|alexandra","Catherine of Braganza|braganza","Henrietta Maria","Caroline of Brunswick","Emma of Normandy|emma","Anne of Denmark","Mary of Modena|modena"],
- 100:["Eleanor of Provence","Isabella of Angoulême|isabella of angouleme","Berengaria of Navarre|berengaria","Matilda of Scotland|edith of scotland","Adeliza of Louvain|adeliza","Matilda of Boulogne","Anne of Bohemia","Isabella of Valois","Joan of Navarre","Caroline of Ansbach","Adelaide of Saxe-Meiningen|queen adelaide|adelaide","Edith of Wessex","Margaret of France","Ælfthryth|aelfthryth|elfrida"]},
-nope:{"elizabeth i":"A queen regnant, ruling in her own right.","victoria":"A queen regnant, ruling in her own right.","mary i":"A queen regnant, ruling in her own right.","elizabeth ii":"A queen regnant, ruling in her own right.","diana":"Never queen; she and Charles divorced in 1996.","princess diana":"Never queen; she and Charles divorced in 1996.","prince philip":"A prince consort, not a queen.","prince albert":"A prince consort, not a queen.","mary queen of scots":"Queen of Scotland in her own right.","wallis simpson":"Edward VIII abdicated to marry her; she was never queen.","mary boleyn":"Henry VIII's mistress, never his wife."}},
+{id:"henry",q:"Name a queen consort or empress consort from any country",t:{
+ 10:["Marie Antoinette|antoinette","Anne Boleyn|boleyn","Nefertiti"],
+ 25:["Catherine of Aragon|katherine of aragon|aragon","Empress Joséphine|josephine|josephine de beauharnais","Eleanor of Aquitaine|aquitaine","Queen Camilla|camilla|camilla parker bowles","Jane Seymour|seymour","Elizabeth Bowes-Lyon|queen mother|elizabeth the queen mother|bowes lyon"],
+ 50:["Nefertari","Theodora","Livia|livia drusilla","Mumtaz Mahal|mumtaz","Alexandra Feodorovna|alexandra|tsarina alexandra","Empress Elisabeth of Austria|sisi|elisabeth of austria","Catherine de' Medici|catherine de medici","Anne of Cleves|cleves","Catherine Parr|katherine parr|parr","Catherine Howard|katherine howard|howard","Queen Rania|rania","Isabella I of Castile|isabella of castile|isabella","Catherine the Great|catherine ii","Mary of Teck|teck","Charlotte of Mecklenburg-Strelitz|queen charlotte|charlotte","Elizabeth of York","Elizabeth Woodville|woodville","Margaret of Anjou"],
+ 75:["Marie Louise|marie louise of austria","Agrippina the Younger|agrippina","Messalina","Empress Michiko|michiko","Queen Noor|noor","Queen Letizia|letizia","Queen Máxima|maxima","Farah Pahlavi|farah|farah diba","Empress Eugénie|eugenie","Jezebel","Esther|queen esther","Tiye","Ankhesenamun","Olympias","Roxana|roxane","Poppaea Sabina|poppaea","Empress Myeongseong|queen min|myeongseong","Wu Zetian|empress wu","Nur Jahan","Mariam-uz-Zamani|jodha bai|jodha","Isabella of France|she wolf of france","Eleanor of Castile","Catherine of Valois","Anne Neville","Philippa of Hainault","Matilda of Flanders","Alexandra of Denmark","Catherine of Braganza|braganza","Henrietta Maria","Caroline of Brunswick","Emma of Normandy|emma","Anne of Denmark","Mary of Modena|modena"],
+ 100:["Empress Masako|masako","Queen Silvia|silvia","Queen Mathilde|mathilde","Soraya Esfandiary|soraya","Empress Shōken|shoken","Queen Kapiolani|kapiolani","Emma of Hawaii","Empress Matilda","Eleanor of Provence","Isabella of Angoulême|isabella of angouleme","Berengaria of Navarre|berengaria","Matilda of Scotland|edith of scotland","Adeliza of Louvain|adeliza","Matilda of Boulogne","Anne of Bohemia","Isabella of Valois","Joan of Navarre","Caroline of Ansbach","Adelaide of Saxe-Meiningen|queen adelaide|adelaide","Edith of Wessex","Margaret of France","Ælfthryth|aelfthryth|elfrida"]},
+nope:{"cleopatra":"She ruled Egypt in her own right.","elizabeth i":"A queen regnant, ruling in her own right.","victoria":"A queen regnant, ruling in her own right.","mary i":"A queen regnant, ruling in her own right.","elizabeth ii":"A queen regnant, ruling in her own right.","diana":"Never queen; she and Charles divorced in 1996.","princess diana":"Never queen; she and Charles divorced in 1996.","prince philip":"A prince consort, not a queen.","prince albert":"A prince consort, not a queen.","wallis simpson":"Edward VIII abdicated to marry her; she was never queen.","cixi":"A concubine and later regent, never empress consort.","helen of troy":"Legendary.","queen of sheba":"Legendary, and said to rule in her own right.","kate middleton":"Princess of Wales, not (yet) queen.","mary boleyn":"Henry VIII's mistress, never his wife."}},
 
 {id:"decl",q:"Name a signer of the Declaration of Independence",t:{
  10:["John Hancock|hancock","Benjamin Franklin|franklin|ben franklin","Thomas Jefferson|jefferson"],
@@ -59,13 +61,13 @@ nope:{"elizabeth i":"A queen regnant, ruling in her own right.","victoria":"A qu
  100:["Stephen Hopkins","Francis Hopkinson|hopkinson","Josiah Bartlett|bartlett","Lyman Hall","Thomas McKean|mckean","Edward Rutledge|rutledge","Thomas Nelson Jr.|thomas nelson","Benjamin Harrison V|benjamin harrison","Carter Braxton|braxton","John Hart","Richard Stockton|stockton","George Read","Arthur Middleton|middleton","William Floyd|floyd","Philip Livingston|livingston","Lewis Morris","Robert Treat Paine|paine","William Ellery|ellery","Oliver Wolcott|wolcott","Samuel Chase","William Paca|paca","George Clymer|clymer","John Morton","James Smith","George Taylor","George Ross","Matthew Thornton|thornton","William Whipple|whipple","Samuel Huntington|huntington","William Williams","Thomas Heyward Jr.|thomas heyward","Thomas Lynch Jr.|thomas lynch","Abraham Clark","Francis Lewis","Thomas Stone","Joseph Hewes|hewes","William Hooper|hooper","John Penn","Francis Lightfoot Lee","George Walton"]},
 nope:{"george washington":"Didn't sign: he was commanding the army in New York.","washington":"Didn't sign: he was commanding the army in New York.","alexander hamilton":"Not a signer.","hamilton":"Not a signer.","james madison":"Not a signer.","patrick henry":"Not a signer."}},
 
-{id:"empire",q:"Name an empire that existed before 1500 CE",t:{
- 10:["Roman|rome","Mongol|mongols|mongolian"],
- 25:["Ottoman|ottomans","Persian|persia|achaemenid","Byzantine|eastern roman","Aztec|aztecs|mexica","Inca|incan|incas","Holy Roman","Babylonian|babylon","Macedonian|alexanders"],
- 50:["Mali","Han","Maurya|mauryan","Carolingian|frankish","Abbasid","Umayyad","Assyrian|assyria|neo assyrian","Carthaginian|carthage","Tang","Ming"],
- 75:["Gupta","Ghana","Songhai","Khmer|angkor","Akkadian|akkad","Parthian","Sasanian|sassanid|sasanid","Seleucid","Timurid","Song","Yuan","Golden Horde","Hittite"],
- 100:["Kushan","Srivijaya","Majapahit","Aksumite|aksum|axum","Chola","Benin","Angevin","Kanem|kanem bornu","Qin","Toltec","Wari|huari","Tiwanaku","Ghaznavid","Seljuk","Fatimid","Delhi Sultanate|delhi","Vijayanagara","Khwarazmian","Ilkhanate","Mitanni","Elamite|elam"]},
-nope:{"mughal":"Founded in 1526, just past the cutoff.","british":"Its empire grew after 1500.","spanish":"Its empire grew after 1500.","russian":"Proclaimed in 1721.","japanese":"The Empire of Japan dates from 1868."}},
+{id:"classical",q:"Name an empire of classical antiquity (about 800 BCE to 500 CE)",t:{
+ 10:["Roman|rome"],
+ 25:["Persian|persia|achaemenid","Macedonian|alexanders|alexander the great","Han|han dynasty","Carthaginian|carthage"],
+ 50:["Maurya|mauryan","Qin","Parthian|parthia","Neo-Assyrian|assyrian|assyria","Neo-Babylonian|babylonian|babylon|chaldean","Seleucid","Ptolemaic|ptolemaic egypt","Sasanian|sassanid|sasanid","Byzantine|eastern roman","Gupta","Western Roman"],
+ 75:["Kushan","Aksumite|aksum|axum","Median|medes|media","Kush|kushite|meroe","Athenian|delian league","Hunnic|huns|attila","Xiongnu","Satavahana","Lydian|lydia","Urartu","Greco-Bactrian|bactrian|bactria","Teotihuacan","Palmyrene|palmyra"],
+ 100:["Indo-Greek","Indo-Scythian","Pontus|pontic","Armenian|tigranes","Nabataean|nabataea|nabatean","Funan","Shunga","Rouran","Xianbei","Hephthalite|hephthalites|white huns","Gallic","Sabaean|saba"]},
+nope:{"mongol":"Founded in 1206.","ottoman":"Founded around 1299.","holy roman":"Founded in 800 (or 962).","carolingian":"Founded in 800.","aztec":"15th century.","inca":"15th century.","akkadian":"Bronze Age; try the Bronze Age prompt.","hittite":"Bronze Age; try the Bronze Age prompt.","egyptian":"Its great empire was in the Bronze Age; the Ptolemaic kingdom counts.","egypt":"Its great empire was in the Bronze Age; the Ptolemaic kingdom counts.","mali":"13th century onward.","tang":"Founded in 618.","umayyad":"Founded in 661.","abbasid":"Founded in 750."}},
 
 {id:"explore",q:"Name a European explorer who reached the Americas before 1600",t:{
  10:["Christopher Columbus|columbus"],
@@ -75,13 +77,13 @@ nope:{"mughal":"Founded in 1526, just past the cutoff.","british":"Its empire gr
  100:["Juan Rodríguez Cabrillo|cabrillo","Martin Frobisher|frobisher","Estevanico|esteban|estebanico","Juan de Grijalva|grijalva","Alonso de Ojeda|ojeda","Bjarni Herjólfsson|bjarni","Thorfinn Karlsefni|karlsefni","Vicente Yáñez Pinzón|pinzon","Diego de Almagro|almagro","Gaspar Corte-Real|corte real","Humphrey Gilbert","Tristán de Luna|de luna","Pedro Menéndez de Avilés|menendez","Juan de Oñate|onate"]},
 nope:{"henry hudson":"First American voyage was 1609.","hudson":"First American voyage was 1609.","samuel de champlain":"First crossing was 1603.","champlain":"First crossing was 1603.","vasco da gama":"Sailed to India, not the Americas.","marco polo":"Went east to China.","lewis and clark":"1804, and they started in America."}},
 
-{id:"ship",q:"Name a famous ship from before 1950",t:{
- 10:["Titanic","Mayflower"],
- 25:["Santa María|santa maria","Lusitania","USS Constitution|old ironsides|constitution","Niña|nina","Pinta","USS Arizona|arizona"],
- 50:["Bismarck","HMS Victory|victory","USS Monitor|monitor","HMS Beagle|beagle","HMS Bounty|bounty","Amistad|la amistad","USS Maine|maine","USS Enterprise|enterprise"],
- 75:["CSS Virginia|merrimack|merrimac|virginia","HMS Endeavour|endeavour|endeavor","Golden Hind|golden hinde","Mary Rose","Vasa|wasa","H. L. Hunley|hunley|hl hunley","Cutty Sark","Yamato","Graf Spee|admiral graf spee","USS Missouri|missouri","USS Indianapolis|indianapolis","HMS Hood|hood","HMS Dreadnought|dreadnought","Potemkin|battleship potemkin"],
- 100:["Victoria|nao victoria","Half Moon|halve maen","Mary Celeste","Essex|whaleship essex","Clotilda","HMS Erebus|erebus","HMS Terror|terror","Endurance","Fram","SS Great Eastern|great eastern","Batavia","Whydah|whydah gally","Queen Anne's Revenge|queen annes revenge","Kon-Tiki|kon tiki"]},
-nope:{"edmund fitzgerald":"Sank in 1975.","andrea doria":"Launched in 1951.","hindenburg":"An airship, not a ship."}},
+{id:"ship",q:"Name a famous ship from before 1906",t:{
+ 10:["Mayflower","Santa María|santa maria"],
+ 25:["USS Constitution|old ironsides|constitution","Niña|nina","Pinta","HMS Victory|victory","USS Monitor|monitor"],
+ 50:["HMS Beagle|beagle","HMS Bounty|bounty","La Amistad|amistad","USS Maine|maine","CSS Virginia|merrimack|merrimac|virginia","Golden Hind|golden hinde","Mary Rose","Cutty Sark","HMS Endeavour|endeavour|endeavor","Mary Celeste"],
+ 75:["Vasa|wasa","H. L. Hunley|hunley|hl hunley","Battleship Potemkin|potemkin","Victoria|nao victoria","Half Moon|halve maen","Essex|whaleship essex","HMS Erebus|erebus","HMS Terror|terror","Clotilda","SS Great Eastern|great eastern","Queen Anne's Revenge|queen annes revenge","Whydah|whydah gally","CSS Alabama|alabama","HMS Resolution|resolution","Clermont|north river steamboat","SS Great Britain|great britain","Sultana","Mikasa","USS Olympia|olympia","HMS Warrior|warrior","Fram","Batavia"],
+ 100:["Turtle","HMS Challenger|challenger","USS Kearsarge|kearsarge","SS Savannah|savannah","SS Great Western|great western","Flying Cloud","Thermopylae","Royal George","Bucentaur|bucintoro","HMS Bellerophon|bellerophon","Santísima Trinidad|santisima trinidad","L'Orient|lorient|orient","USS Oregon|oregon","Henry Grace à Dieu|great harry|henry grace a dieu","Revenge","Ark Royal","Aurora","Grace Dieu","USS Housatonic|housatonic","Nemesis"]},
+nope:{"titanic":"Launched in 1911.","lusitania":"Launched in 1906, just too late.","hms dreadnought":"Launched in February 1906.","dreadnought":"Launched in February 1906.","bismarck":"World War II.","uss arizona":"Launched in 1915.","arizona":"Launched in 1915.","endurance":"Launched in 1912.","kon tiki":"1947.","black pearl":"Fictional.","pequod":"Fictional.","nautilus":"Fictional (or the 1954 submarine).","argo":"Mythical.","noahs ark":"Biblical.","ark":"Biblical."}},
 
 {id:"queens",q:"Name a woman who ruled a country in her own right before 1900",t:{
  10:["Elizabeth I|elizabeth|queen elizabeth","Queen Victoria|victoria"],
@@ -99,13 +101,13 @@ nope:{"marie antoinette":"Queen consort; she never ruled in her own right.","ann
  100:["St. Louis|st louis|saint louis"]},
 nope:{"sydney":"Hosted in 2000, one year too late.","beijing":"Hosted in 2008.","calgary":"Winter Games only.","lake placid":"Winter Games only.","sarajevo":"Winter Games only."}},
 
-{id:"axisship",q:"Name a warship that served in an Axis navy during World War II",t:{
- 10:["Bismarck"],
- 25:["Yamato","Tirpitz"],
- 50:["Admiral Graf Spee|graf spee","Musashi","Scharnhorst","Prinz Eugen","Akagi"],
- 75:["Gneisenau","Kaga","Hiryu","Soryu","Shokaku","Zuikaku","Nagato","Shinano","Admiral Scheer|scheer","Admiral Hipper|hipper","Roma","U-47|u 47","U-505|u 505","Kongo","Blücher|blucher"],
- 100:["Lützow|lutzow|deutschland","Vittorio Veneto","Littorio","Mutsu","Fuso","Yamashiro","Haruna","Kirishima","Hiei","Mikuma","Mogami","Atago","Takao","Chokai","Zara","Pola","Fiume","Giulio Cesare","Conte di Cavour","Shoho","Taiho","Chitose","Chiyoda","Zuiho","Ise","Hyuga","Haguro","Myoko","Ashigara","Nachi","Kumano","Suzuya","Tone","Chikuma","Yukikaze","Unryu","Junyo","Hiyo","Ryujo","Karlsruhe","Königsberg|konigsberg","Emden","Köln|koln","Nürnberg|nurnberg","Leipzig","Schleswig-Holstein|schleswig holstein"]},
-nope:{"missouri":"US Navy, an Allied ship.","uss missouri":"US Navy, an Allied ship.","hood":"Royal Navy; Bismarck sank it.","hms hood":"Royal Navy; Bismarck sank it.","arizona":"US Navy.","enterprise":"US Navy.","titanic":"A liner that sank in 1912."}},
+{id:"axisship",q:"Name a warship that served in World War I or II, on any side",t:{
+ 10:["Bismarck","USS Arizona|arizona"],
+ 25:["Yamato","USS Missouri|missouri|mighty mo","Tirpitz","USS Enterprise|enterprise|big e","HMS Hood|hood"],
+ 50:["Admiral Graf Spee|graf spee","Musashi","Scharnhorst","Prinz Eugen","Akagi","USS Indianapolis|indianapolis","HMS Dreadnought|dreadnought","SMS Emden|emden","USS Yorktown|yorktown","USS Lexington|lexington","HMS Prince of Wales|prince of wales","HMS Ark Royal|ark royal","USS Iowa|iowa","HMS Repulse|repulse"],
+ 75:["Gneisenau","Kaga","Hiryu","Soryu","Shokaku","Zuikaku","Nagato","Shinano","Admiral Scheer|scheer","Admiral Hipper|hipper","Roma","U-47|u 47","U-505|u 505","Kongo","Blücher|blucher","USS Hornet|hornet","USS Johnston|johnston","USS Franklin|franklin","USS Wasp|wasp","USS Saratoga|saratoga","USS Houston|houston","USS Juneau|juneau","USS Laffey|laffey","HMS Warspite|warspite","HMS Rodney|rodney","HMS King George V|king george v","HMS Glorious|glorious","HMS Royal Oak|royal oak","HMS Belfast|belfast","HMS Invincible|invincible","HMS Queen Mary|queen mary","SMS Goeben|goeben|yavuz","SMS Seydlitz|seydlitz","U-20|u 20","PT-109|pt 109","USS Nevada|nevada","USS Texas|texas"],
+ 100:["Lützow|lutzow|deutschland","Vittorio Veneto","Littorio","Mutsu","Fuso","Yamashiro","Haruna","Kirishima","Hiei","Mikuma","Mogami","Atago","Takao","Chokai","Zara","Pola","Fiume","Giulio Cesare","Conte di Cavour","Shoho","Taiho","Chitose","Chiyoda","Zuiho","Ise","Hyuga","Haguro","Myoko","Ashigara","Nachi","Kumano","Suzuya","Tone","Chikuma","Yukikaze","Unryu","Junyo","Hiyo","Ryujo","Karlsruhe","Königsberg|konigsberg","Köln|koln","Nürnberg|nurnberg","Leipzig","Schleswig-Holstein|schleswig holstein","SMS Dresden|dresden","U-9|u 9","Aurora","Richelieu","Jean Bart","Dunkerque","Bretagne","USS West Virginia|west virginia","USS Oklahoma|oklahoma","USS Bunker Hill|bunker hill","HMAS Sydney|sydney","Marat","Kirov","ORP Orzeł|orzel","ORP Błyskawica|blyskawica","HMS Exeter|exeter","HMS Ajax|ajax","HMS Achilles|achilles","USS Hoel|hoel","USS Samuel B. Roberts|samuel b roberts","USS Reuben James|reuben james"]},
+nope:{"titanic":"A liner that sank in 1912.","lusitania":"An ocean liner, not a warship.","wilhelm gustloff":"A transport ship, not a warship.","edmund fitzgerald":"A freighter that sank in 1975.","uss constitution":"Launched in 1797; no wartime service in either world war.","hms victory":"Launched in 1765; a museum ship by the world wars."}},
 
 {id:"bronze",q:"Name a Bronze Age empire or kingdom",t:{
  10:["Egypt|egyptian|ancient egypt|old kingdom|middle kingdom|new kingdom"],
@@ -203,13 +205,13 @@ nope:{"thurgood marshall":"Associate Justice, never Chief.","ruth bader ginsburg
  100:["Daniel Tompkins|tompkins","Richard Mentor Johnson","George M. Dallas|dallas","William R. King","Schuyler Colfax|colfax","Henry Wilson","William Wheeler|wheeler","Thomas Hendricks|hendricks","Levi Morton|morton","Garret Hobart|hobart","Charles Fairbanks|fairbanks","James S. Sherman|sherman","Thomas R. Marshall","Charles Curtis|curtis"]},
 nope:{"joe biden":"Became president in 2021.","lyndon johnson":"Became president.","richard nixon":"Became president.","gerald ford":"Became president.","george h w bush":"Became president.","harry truman":"Became president.","calvin coolidge":"Became president.","theodore roosevelt":"Became president.","thomas jefferson":"Became president.","john adams":"Became president.","martin van buren":"Became president.","andrew johnson":"Became president.","chester arthur":"Became president.","millard fillmore":"Became president.","john tyler":"Became president."}},
 
-{id:"polar",q:"Name an explorer of the Arctic or Antarctic before 1960",t:{
- 10:["Roald Amundsen|amundsen","Robert Falcon Scott|scott|captain scott","Ernest Shackleton|shackleton"],
- 25:["Robert Peary|peary"],
- 50:["Richard Byrd|byrd","Fridtjof Nansen|nansen","Matthew Henson|henson","John Franklin|franklin","Douglas Mawson|mawson"],
- 75:["Frederick Cook","James Cook|cook|captain cook","Lawrence Oates|oates","James Clark Ross|ross","Umberto Nobile|nobile","Edmund Hillary|hillary","William Edward Parry|parry","Edward Wilson|wilson","Tom Crean|crean"],
- 100:["Vivian Fuchs|fuchs","Lincoln Ellsworth|ellsworth","Hubert Wilkins|wilkins","Adolf Erik Nordenskiöld|nordenskiold","Fabian von Bellingshausen|bellingshausen","Jules Dumont d'Urville|dumont d urville|d urville","Henry Bowers|bowers","Edgar Evans","Frank Worsley|worsley","Carsten Borchgrevink|borchgrevink","Salomon August Andrée|andree","Adrien de Gerlache|de gerlache|gerlache","Otto Sverdrup|sverdrup","Knud Rasmussen|rasmussen","Frank Wild|wild","Charles Wilkes|wilkes","Elisha Kent Kane|kane","Vitus Bering|bering","Willem Barentsz|barentsz|barents","Henry Hudson|hudson","Martin Frobisher|frobisher","Nobu Shirase|shirase","Erich von Drygalski|drygalski","Jean-Baptiste Charcot|charcot","William Speirs Bruce|bruce","Apsley Cherry-Garrard|cherry garrard","Finn Ronne|ronne","Paul Siple|siple"]},
-nope:{"neil armstrong":"The Moon, not the poles.","christopher columbus":"Never went near the poles.","columbus":"Never went near the poles.","jacques cousteau":"An ocean explorer, mostly after 1960."}},
+{id:"africaexp",q:"Name an explorer of Africa before 1900",t:{
+ 10:["David Livingstone|livingstone","Henry Morton Stanley|stanley"],
+ 25:["Mungo Park","Richard Francis Burton|richard burton|burton","John Hanning Speke|speke"],
+ 50:["Vasco da Gama|da gama","Bartolomeu Dias|dias|diaz|bartholomew diaz","Ibn Battuta|battuta","Samuel Baker","James Bruce","Pierre Savorgnan de Brazza|de brazza|brazza","Mary Kingsley|kingsley","Heinrich Barth|barth","René Caillié|caillie","Hanno the Navigator|hanno"],
+ 75:["Florence Baker","Verney Lovett Cameron|cameron","Hugh Clapperton|clapperton","Richard Lander|lander","Alexander Gordon Laing|laing","James Augustus Grant|james grant","Joseph Thomson","Gustav Nachtigal|nachtigal","Georg Schweinfurth|schweinfurth","Diogo Cão|diogo cao","Leo Africanus|africanus","Samuel Teleki|teleki","Alexandrine Tinné|tinne","Gerhard Rohlfs|rohlfs","Paul Du Chaillu|du chaillu","Pedro Páez|pedro paez","Zheng He"],
+ 100:["Dixon Denham|denham","Walter Oudney|oudney","John Kirk","Hermenegildo Capelo|capelo","Roberto Ivens|ivens","Alexandre de Serpa Pinto|serpa pinto","Johann Ludwig Krapf|krapf","Johannes Rebmann|rebmann","Emin Pasha","Gil Eanes|eanes","Nuno Tristão|nuno tristao","Alvise Cadamosto|cadamosto","Jerónimo Lobo|jeronimo lobo","Francisco de Lacerda|lacerda","Wilhelm Junker|junker","Oskar Lenz","Eduard Vogel","Hermann von Wissmann|wissmann","Pêro da Covilhã|pero da covilha|covilha"]},
+nope:{"christopher columbus":"Sailed west to the Americas.","columbus":"Sailed west to the Americas.","marco polo":"Travelled overland to Asia.","henry the navigator":"Sponsored African voyages, but never sailed them himself.","roald amundsen":"A polar explorer.","cecil rhodes":"A colonial businessman and politician, not an explorer.","ernest hemingway":"A writer on safari, in the 20th century."}},
 
 {id:"wonders",q:"Name a Wonder of the World, ancient or modern",t:{
  10:["Great Pyramid of Giza|great pyramid|pyramids|pyramids of giza|pyramid of giza|giza","Great Wall of China|great wall","Colosseum|coliseum|roman colosseum"],
@@ -275,14 +277,6 @@ nope:{"frederick douglass":"A 19th-century abolitionist.","harriet tubman":"19th
  100:["Cleanthes","Aristippus","Carneades","Speusippus","Xenocrates","Arcesilaus","Proclus","Porphyry","Iamblichus","Philolaus","Melissus","Crates","Hipparchia","Timon","Strato","Euclid of Megara","Prodicus","Hippias","Thrasymachus","Posidonius","Panaetius","Sextus Empiricus","Alcmaeon"]},
 nope:{"confucius":"Chinese.","seneca":"Roman.","marcus aurelius":"Roman, though he wrote in Greek.","cicero":"Roman.","homer":"A poet, not a philosopher.","herodotus":"A historian."}},
 
-{id:"medbattle",q:"Name a battle fought in Europe between 500 and 1500 CE",t:{
- 10:["Hastings"],
- 25:["Agincourt","Crécy|crecy","Tours|poitiers 732"],
- 50:["Bannockburn","Stirling Bridge","Poitiers","Bosworth|bosworth field","Orléans|orleans|siege of orleans","Lechfeld","Grunwald|tannenberg","Fall of Constantinople|constantinople|siege of constantinople","Kosovo|kosovo polje","Stamford Bridge"],
- 75:["Las Navas de Tolosa","Legnano","Bouvines","Golden Spurs|courtrai|kortrijk","Battle on the Ice|lake peipus","Kulikovo","Towton","Falkirk","Mohi","Legnica|liegnitz","Sluys","Nicopolis","Varna","Formigny","Castillon","Lewes","Evesham","Maldon","Brunanburh","Clontarf","Edington","Roncevaux|roncesvalles","Morgarten"],
- 100:["Lincoln","Battle of the Standard|northallerton","Sempach","Laupen","Visby","Grandson","Morat|murten","Nancy","Aljubarrota","Nájera|najera","Halidon Hill","Neville's Cross|nevilles cross","Otterburn","Shrewsbury","St Albans|saint albans","Barnet","Tewkesbury","Wakefield","Verneuil","Patay","Benevento","Tagliacozzo","Montaperti","Campaldino","Fornovo","Kressenbrunn","Marchfeld|durnkrut"]},
-nope:{"hattin":"Fought in the Holy Land.","manzikert":"Fought in Anatolia.","ankara":"Fought in Anatolia.","mohacs":"Fought in 1526.","lepanto":"Fought in 1571.","waterloo":"Fought in 1815.","marathon":"Fought in 490 BCE.","thermopylae":"Fought in 480 BCE."}},
-
 {id:"ottoman",q:"Name an Ottoman sultan",t:{
  10:["Suleiman the Magnificent|suleiman|suleiman i|suleyman"],
  25:["Mehmed II|mehmed the conqueror|mehmet ii|mehmed","Osman I|osman"],
@@ -334,5 +328,245 @@ nope:{"kentucky":"A border state that stayed in the Union.","missouri":"A border
  50:["Frederick II","Maximilian I","Joseph II","Henry IV","Rudolf I|rudolf of habsburg","Francis II"],
  75:["Rudolf II","Sigismund","Charles IV","Leopold I","Ferdinand I","Ferdinand II","Ferdinand III","Frederick III","Charles VI","Louis the Pious"],
  100:["Conrad II","Henry II","Henry III","Henry V","Henry VI","Henry VII","Lothair III","Otto II","Otto III","Otto IV","Louis IV|louis the bavarian","Matthias","Charles VII","Francis I","Leopold II","Joseph I","Maximilian II","Lothair I","Arnulf|arnulf of carinthia","Charles the Bald"]},
-nope:{"napoleon":"Emperor of the French, not Holy Roman Emperor.","augustus":"A Roman emperor, centuries earlier.","constantine":"A Roman emperor, centuries earlier.","kaiser wilhelm":"German Emperor, after the Holy Roman Empire ended in 1806.","wilhelm ii":"German Emperor, after the Holy Roman Empire ended in 1806."}}
+nope:{"napoleon":"Emperor of the French, not Holy Roman Emperor.","augustus":"A Roman emperor, centuries earlier.","constantine":"A Roman emperor, centuries earlier.","kaiser wilhelm":"German Emperor, after the Holy Roman Empire ended in 1806.","wilhelm ii":"German Emperor, after the Holy Roman Empire ended in 1806."}},
+
+{id:"romanext",since:"2026-12-10",q:"Name a modern country that was at least partly in the Roman Empire at its height (117 CE)",t:{
+ 10:["Italy"],
+ 25:["France","Spain","Greece","Egypt","Turkey","United Kingdom|uk|britain|great britain|england|wales"],
+ 50:["Portugal","Israel","Tunisia","Germany","Syria","Lebanon","Libya","Morocco","Algeria","Croatia","Belgium","Switzerland","Austria","Cyprus","Jordan"],
+ 75:["Romania","Bulgaria","Serbia","Albania","Netherlands|holland","Luxembourg","Hungary","Slovenia","Bosnia and Herzegovina|bosnia","Montenegro","North Macedonia|macedonia","Malta","Monaco","Vatican City|vatican","San Marino","Armenia","Iraq","Kosovo","Palestine"],
+ 100:["Andorra","Liechtenstein","Saudi Arabia"]},
+nope:{"ireland":"Never conquered by Rome.","scotland":"Rome only briefly held the south; try the United Kingdom.","denmark":"Beyond the frontier.","sweden":"Beyond the frontier.","poland":"Beyond the frontier.","russia":"Beyond the frontier.","iran":"Home of Rome's rival, Parthia.","india":"A trading partner, never ruled by Rome.","czech republic":"Beyond the Danube frontier."}},
+
+{id:"ussr",since:"2026-12-10",q:"Name a country that was once a republic of the Soviet Union",t:{
+ 10:["Russia","Ukraine"],
+ 25:["Belarus","Kazakhstan","Georgia","Lithuania"],
+ 50:["Latvia","Estonia","Armenia","Azerbaijan","Uzbekistan"],
+ 75:["Moldova","Kyrgyzstan|kyrgyz republic","Tajikistan","Turkmenistan"]},
+nope:{"poland":"A Warsaw Pact ally, never a Soviet republic.","east germany":"A Warsaw Pact ally, never a Soviet republic.","hungary":"A Warsaw Pact ally, never a Soviet republic.","czechoslovakia":"A Warsaw Pact ally, never a Soviet republic.","bulgaria":"A Warsaw Pact ally, never a Soviet republic.","romania":"A Warsaw Pact ally, never a Soviet republic.","mongolia":"A Soviet satellite, never a Soviet republic.","finland":"Independent from Russia in 1917.","yugoslavia":"Communist, but independent of Moscow.","cuba":"An ally, never a Soviet republic."}},
+
+{id:"nato49",since:"2026-12-10",q:"Name a founding member of NATO (1949)",t:{
+ 10:["United States|usa|us|america","United Kingdom|uk|britain|great britain|england"],
+ 25:["France","Canada","Italy"],
+ 50:["Netherlands|holland","Belgium","Norway","Denmark"],
+ 75:["Luxembourg","Portugal","Iceland"]},
+nope:{"germany":"West Germany joined in 1955.","west germany":"Joined in 1955.","greece":"Joined in 1952.","turkey":"Joined in 1952.","spain":"Joined in 1982.","poland":"Joined in 1999.","ireland":"Neutral; never a member.","sweden":"Joined in 2024.","finland":"Joined in 2023.","australia":"Never a member."}},
+
+{id:"colonies",since:"2026-12-10",q:"Name one of the Thirteen Colonies",t:{
+ 10:["Virginia","Massachusetts|massachusetts bay|plymouth","New York"],
+ 25:["Pennsylvania","Georgia","New Jersey","Connecticut","Maryland"],
+ 50:["North Carolina","South Carolina","Rhode Island|providence plantations"],
+ 75:["Delaware","New Hampshire"]},
+nope:{"maine":"Part of Massachusetts until 1820.","vermont":"Not one of the thirteen; it became a state in 1791.","florida":"Spanish, then a separate British colony.","quebec":"A British province that stayed loyal.","nova scotia":"A British colony that stayed loyal.","ohio":"Western territory, not a colony.","carolina":"Split into North and South Carolina in 1712."}},
+
+{id:"frindep",since:"2026-12-10",q:"Name a country that won independence from French rule",t:{
+ 10:["Algeria","Vietnam"],
+ 25:["Morocco","Tunisia","Haiti","Senegal","Madagascar","Lebanon","Syria"],
+ 50:["Mali","Ivory Coast|cote divoire|cote d ivoire","Cameroon","Cambodia","Laos","Chad","Niger","Guinea"],
+ 75:["Burkina Faso|upper volta","Benin|dahomey","Togo","Mauritania","Gabon","Republic of the Congo|congo brazzaville|congo","Central African Republic|car","Djibouti"],
+ 100:["Comoros","Vanuatu"]},
+nope:{"united states":"Independent from Britain.","canada":"Independent from Britain.","quebec":"Still part of Canada.","louisiana":"Sold by France in 1803, not independent.","democratic republic of the congo":"Independent from Belgium.","drc":"Independent from Belgium.","rwanda":"Independent from Belgium.","burundi":"Independent from Belgium.","new caledonia":"Still a French territory.","french guiana":"Still part of France."}},
+
+{id:"spindep",since:"2026-12-10",q:"Name a country that won independence from Spanish rule",t:{
+ 10:["Mexico","Cuba"],
+ 25:["Argentina","Chile","Peru","Colombia","Venezuela","Philippines"],
+ 50:["Bolivia","Ecuador","Paraguay","Uruguay","Guatemala","Honduras","El Salvador","Nicaragua","Costa Rica","Dominican Republic"],
+ 75:["Panama","Equatorial Guinea","Netherlands|holland|dutch republic"],
+ 100:["Portugal","Morocco"]},
+nope:{"brazil":"Independent from Portugal.","puerto rico":"Ceded to the US in 1898; still a US territory.","united states":"Independent from Britain.","haiti":"Independent from France.","jamaica":"Independent from Britain.","belize":"Independent from Britain.","guam":"Ceded to the US in 1898."}},
+
+{id:"mongolext",since:"2026-12-10",q:"Name a modern country that was at least partly in the Mongol Empire at its height",t:{
+ 10:["Mongolia","China"],
+ 25:["Russia","Iran|persia","Kazakhstan"],
+ 50:["Iraq","Ukraine","Afghanistan","Uzbekistan"],
+ 75:["Georgia","Armenia","Azerbaijan","Turkmenistan","Kyrgyzstan","Tajikistan","Turkey"],
+ 100:["Pakistan","Korea|south korea|north korea","Moldova"]},
+nope:{"japan":"Mongol invasions in 1274 and 1281 failed.","vietnam":"Repelled three Mongol invasions.","hungary":"Invaded in 1241, but never held.","poland":"Raided, but never held.","egypt":"The Mamluks defeated the Mongols at Ain Jalut in 1260.","india":"Mongol raids were repelled by the Delhi Sultanate.","indonesia":"A 1293 expedition to Java failed."}},
+
+{id:"ottomanext",since:"2026-12-10",q:"Name a modern country that was at least partly in the Ottoman Empire",t:{
+ 10:["Turkey"],
+ 25:["Greece","Egypt","Iraq","Syria"],
+ 50:["Bulgaria","Serbia","Saudi Arabia","Israel","Lebanon","Jordan","Hungary","Romania","Bosnia and Herzegovina|bosnia","Albania"],
+ 75:["Libya","Tunisia","Algeria","Cyprus","North Macedonia|macedonia","Montenegro","Kosovo","Croatia","Ukraine","Moldova","Georgia","Armenia","Yemen","Palestine"],
+ 100:["Kuwait","Qatar","Slovakia","Sudan"]},
+nope:{"austria":"Vienna was besieged in 1529 and 1683, but never taken.","morocco":"Never under Ottoman rule.","iran":"A Safavid rival, never Ottoman.","spain":"Never under Ottoman rule.","italy":"Only Otranto, briefly, in 1480–81.","russia":"A frequent enemy, never Ottoman."}},
+
+{id:"austrohung",since:"2026-12-10",q:"Name a modern country that was at least partly in Austria-Hungary",t:{
+ 10:["Austria","Hungary"],
+ 25:["Czech Republic|czechia","Slovakia","Croatia"],
+ 50:["Slovenia","Bosnia and Herzegovina|bosnia","Poland","Ukraine","Romania"],
+ 75:["Serbia","Italy","Montenegro"]},
+nope:{"germany":"A separate empire and its ally.","liechtenstein":"Tied by customs union, but never part of it.","switzerland":"Never part of it.","bulgaria":"An ally, never part of it.","turkey":"An ally (as the Ottoman Empire), never part of it.","yugoslavia":"Formed after the empire broke up."}},
+
+{id:"axiscentral",since:"2026-12-10",q:"Name a country that fought for the Central Powers in WWI or the Axis in WWII",t:{
+ 10:["Germany","Japan","Italy"],
+ 25:["Austria-Hungary|austria","Ottoman Empire|ottomans|turkey","Hungary"],
+ 50:["Bulgaria","Romania"],
+ 75:["Finland","Thailand|siam","Slovakia","Croatia"],
+ 100:["Iraq","Manchukuo"]},
+nope:{"vichy france":"Collaborated, but never joined the Axis.","spain":"Officially neutral.","switzerland":"Neutral.","sweden":"Neutral.","soviet union":"Allied side (after 1941).","russia":"Allied side in both wars.","greece":"Allied side.","yugoslavia":"Invaded by the Axis in 1941."}},
+
+{id:"louisiana",since:"2026-12-10",q:"Name a U.S. state that was at least partly in the Louisiana Purchase",t:{
+ 10:["Louisiana"],
+ 25:["Missouri","Arkansas"],
+ 50:["Iowa","Oklahoma","Kansas","Nebraska","Minnesota"],
+ 75:["North Dakota","South Dakota","Montana","Wyoming","Colorado"],
+ 100:["New Mexico","Texas"]},
+nope:{"florida":"Spanish until 1821.","california":"Mexican until 1848.","oregon":"Claimed separately, not part of the Purchase.","mississippi":"Already US territory east of the river.","illinois":"Already US territory east of the river.","idaho":"Part of the Oregon Country, not the Purchase.","utah":"Mexican until 1848."}},
+
+{id:"pacificexp",since:"2026-12-10",q:"Name an explorer of the Pacific or Australia before 1900",t:{
+ 10:["James Cook|captain cook|cook","Ferdinand Magellan|magellan"],
+ 25:["Abel Tasman|tasman","William Bligh|bligh","Louis Antoine de Bougainville|bougainville"],
+ 50:["Matthew Flinders|flinders","Jean-François de La Pérouse|la perouse|laperouse","William Dampier|dampier","Willem Janszoon|janszoon|jansz","Joseph Banks|banks","Dirk Hartog|hartog","Álvaro de Mendaña|mendana","Pedro Fernandes de Queirós|queiros|quiros","Luis Váez de Torres|torres","Jacob Roggeveen|roggeveen"],
+ 75:["Samuel Wallis|wallis","Philip Carteret|carteret","Jules Dumont d'Urville|dumont d urville|d urville","George Vancouver|vancouver","Charles Sturt|sturt","Burke and Wills|robert o hara burke|burke|wills","Ludwig Leichhardt|leichhardt","John McDouall Stuart|mcdouall stuart","Edward John Eyre|eyre","Antoine Bruni d'Entrecasteaux|d entrecasteaux|entrecasteaux","Otto von Kotzebue|kotzebue","Adam Johann von Krusenstern|krusenstern","Nicolas Baudin|baudin","George Bass","Kupe","Tupaia"],
+ 100:["Alessandro Malaspina|malaspina","Jacob Le Maire|le maire","Willem Schouten|schouten","John Byron","Pieter Nuyts|nuyts","Willem de Vlamingh|de vlamingh|vlamingh","Ruy López de Villalobos|villalobos","Álvaro de Saavedra|saavedra","Jorge de Menezes|menezes","Gregory Blaxland|blaxland","William Lawson","William Wentworth|wentworth","John Oxley|oxley","Hamilton Hume|hume","William Hovell|hovell","Thomas Mitchell","Ernest Giles|giles","Peter Warburton|warburton","John Forrest","Paweł Strzelecki|strzelecki|pawel strzelecki","Charles Wilkes|wilkes","Juan Fernández|juan fernandez","Louis de Freycinet|freycinet","Louis Isidore Duperrey|duperrey"]},
+nope:{"christopher columbus":"Never reached the Pacific.","columbus":"Never reached the Pacific.","vasco da gama":"Sailed to India around Africa.","thor heyerdahl":"His Kon-Tiki voyage was in 1947.","marco polo":"Travelled overland to Asia.","charles darwin":"A naturalist aboard the Beagle, not the expedition's leader.","captain hook":"Fictional."}},
+
+{id:"renemp",since:"2026-12-10",q:"Name an empire that existed during the 14th to 17th centuries",t:{
+ 10:["Ottoman|ottomans","Spanish|spain"],
+ 25:["Mughal|mughals","Ming|ming dynasty","Aztec|aztecs|mexica","Inca|incas|incan","Portuguese|portugal","Holy Roman"],
+ 50:["Safavid|persian|persia","Mali","Songhai","Russian|tsardom of russia|muscovy|russia","Dutch|dutch republic|netherlands","British|english|england","French|france","Qing|manchu","Timurid","Byzantine|eastern roman","Yuan"],
+ 75:["Golden Horde","Swedish|sweden","Vijayanagara","Kingdom of Benin|benin","Ethiopian|ethiopia|abyssinia","Polish-Lithuanian Commonwealth|polish lithuanian|commonwealth","Delhi Sultanate|delhi","Mamluk|mamluks","Majapahit","Khmer"],
+ 100:["Kanem-Bornu|bornu","Ayutthaya|siam","Denmark-Norway|danish|denmark norway","Mutapa|monomotapa","Oyo","Ajuran","Crimean Khanate|crimean","Kazan Khanate|kazan","Chagatai Khanate|chagatai","Ilkhanate","Bahmani Sultanate|bahmani","Aq Qoyunlu","Qara Qoyunlu|kara koyunlu","Aceh Sultanate|aceh","Malacca Sultanate|malacca","Bruneian Empire|brunei","Ternate","Toungoo|taungoo","Mataram","Adal","Kalmar Union"]},
+nope:{"roman":"The Western Empire fell in 476; try the Byzantine Empire.","mongol":"The united Mongol Empire had split apart by about 1300; try the Golden Horde or the Yuan.","german":"The German Empire began in 1871.","japanese":"The Empire of Japan began in 1868.","austrian":"The Austrian Empire began in 1804; try the Holy Roman Empire.","austro hungarian":"Formed in 1867.","napoleonic":"Began in 1804.","achaemenid":"Ended in 330 BCE.","carolingian":"Broke apart in the 9th century.","zulu":"Rose in the 19th century."}},
+
+{id:"colonial",since:"2026-12-10",q:"Name a country that built an overseas colonial empire",t:{
+ 10:["United Kingdom|uk|britain|great britain|england","France","Spain"],
+ 25:["Portugal","Netherlands|holland|dutch","Belgium"],
+ 50:["Germany","Italy","Japan","Denmark|denmark norway","United States|usa|us|america","Russia|russian america"],
+ 75:["Sweden","Oman|omani empire"],
+ 100:["Austria|austria hungary"]},
+nope:{"china":"Expanded over land, but held no overseas colonies.","switzerland":"Never had colonies.","canada":"A former colony itself.","australia":"A former colony itself.","india":"A former colony itself.","ottoman":"A land empire rather than an overseas colonial one.","mongolia":"A land empire, not an overseas one."}},
+
+{id:"warindep",since:"2026-12-10",q:"Name a country that fought a war of independence since 1700",t:{
+ 10:["United States|usa|us|america"],
+ 25:["Mexico","Haiti","Algeria","Vietnam","Ireland","Greece","Israel"],
+ 50:["Argentina","Chile","Peru","Colombia","Venezuela","Bolivia","Ecuador","Cuba","Indonesia","Bangladesh","Croatia","Brazil","Turkey","Philippines"],
+ 75:["Angola","Mozambique","Guinea-Bissau|guinea bissau","Eritrea","Slovenia","Bosnia and Herzegovina|bosnia","Estonia","Latvia","Lithuania","Serbia","Belgium","Zimbabwe","Namibia","South Sudan","East Timor|timor leste","Kosovo","Uruguay","Dominican Republic","Romania","Cyprus"]},
+nope:{"india":"Won independence mainly through a non-violent movement.","canada":"Gained independence gradually and peacefully.","australia":"Gained independence gradually and peacefully.","new zealand":"Gained independence gradually and peacefully.","scotland":"Its wars of independence were in the 1300s, and it remains in the UK.","netherlands":"Its Eighty Years' War ended in 1648.","switzerland":"Independent long before 1700.","texas":"Won independence from Mexico in 1836, but joined the US in 1845.","confederacy":"Lost the war, so never became an independent country.","ukraine":"Its 1917–21 war for independence failed; it became independent peacefully in 1991."}},
+
+{id:"breakaway",since:"2026-12-10",q:"Name a country that broke away from a larger country (not a colonial empire) since 1900",t:{
+ 10:["Ukraine","Czech Republic|czechia","Slovakia","Croatia"],
+ 25:["Slovenia","Bosnia and Herzegovina|bosnia","Bangladesh","Estonia","Latvia","Lithuania","Belarus","South Sudan","Montenegro","Kosovo"],
+ 50:["Kazakhstan","Georgia","Armenia","Azerbaijan","Moldova","Uzbekistan","Kyrgyzstan","Tajikistan","Turkmenistan","North Macedonia|macedonia","Eritrea","Panama","Singapore","Finland","Norway"],
+ 75:["Ireland","Iceland","East Timor|timor leste","Mongolia","Austria","Hungary","Poland","Serbia","Albania"],
+ 100:["Syria","Senegal","Gambia"]},
+nope:{"russia":"The core of the USSR and its main successor, not a breakaway.","india":"Independence from a colonial empire.","pakistan":"Independence from a colonial empire.","algeria":"Independence from a colonial empire.","scotland":"Still part of the UK.","catalonia":"Still part of Spain.","quebec":"Still part of Canada.","taiwan":"Its status is disputed.","germany":"Reunified in 1990 rather than splitting off.","yemen":"Formed by a merger in 1990."}},
+
+{id:"korea",since:"2026-12-10",q:"Name a country that sent combat forces to the Korean War",t:{
+ 10:["United States|usa|us|america","South Korea","North Korea","China"],
+ 25:["United Kingdom|uk|britain|great britain|england","Canada","Australia","Turkey"],
+ 50:["France","Philippines","Thailand","New Zealand","Greece"],
+ 75:["Ethiopia","Colombia","Belgium","South Africa","Netherlands|holland","Soviet Union|ussr|russia"],
+ 100:["Luxembourg"]},
+nope:{"japan":"Served mainly as a base, not a combatant.","india":"Sent a medical unit, not combat forces.","sweden":"Sent a field hospital, not combat forces.","denmark":"Sent a hospital ship, not combat forces.","norway":"Sent a mobile surgical hospital, not combat forces.","italy":"Sent a hospital, not combat forces.","west germany":"Sent a hospital only after the fighting.","vietnam":"Not involved."}},
+
+{id:"vietnam",since:"2026-12-10",q:"Name a country that took part in the Vietnam War",t:{
+ 10:["United States|usa|us|america","North Vietnam|vietnam","South Vietnam"],
+ 25:["Australia","South Korea","Laos","Cambodia"],
+ 50:["New Zealand","Thailand","China","Philippines"],
+ 75:["Soviet Union|ussr|russia"],
+ 100:["North Korea","Taiwan|republic of china"]},
+nope:{"france":"Fought the earlier First Indochina War (1946–54).","canada":"Officially neutral, though many Canadians volunteered.","united kingdom":"Stayed out of the war.","japan":"Not a combatant.","india":"Chaired the truce commission; not a combatant.","korea":"North and South Korea both took part; name one."}},
+
+{id:"native",since:"2026-12-10",q:"Name a Native American nation of what is now the U.S. or Canada",t:{
+ 10:["Cherokee","Navajo|dine","Sioux|lakota|dakota|nakota","Apache"],
+ 25:["Comanche","Iroquois|haudenosaunee","Cheyenne","Seminole","Shawnee","Mohawk","Hopi","Creek|muscogee"],
+ 50:["Pueblo","Choctaw","Chickasaw","Blackfoot|blackfeet","Crow","Nez Perce","Ojibwe|chippewa|ojibwa|anishinaabe","Arapaho","Pawnee","Wampanoag","Powhatan","Seneca","Oneida","Mohican|mahican","Cree","Inuit","Shoshone","Ute"],
+ 75:["Lenape|delaware","Aleut|unangan","Kiowa","Osage","Paiute","Zuni","Algonquin","Huron|wyandot|wendat","Miami","Potawatomi","Sauk|sac","Narragansett","Pequot","Onondaga","Cayuga","Tuscarora"],
+ 100:["Menominee","Ho-Chunk|winnebago","Meskwaki|fox","Kickapoo","Massachusett","Abenaki","Mi'kmaq|mikmaq|micmac","Penobscot","Passamaquoddy","Catawba","Yamasee","Natchez","Caddo","Wichita","Tonkawa","Karankawa","Tohono O'odham|papago","Akimel O'odham|pima","Yaqui","Mojave|mohave","Havasupai","Hualapai","Yavapai","Modoc","Klamath","Yurok","Hupa","Pomo","Miwok","Chumash","Tongva","Ohlone","Washoe","Bannock","Salish|flathead","Kootenai","Coeur d'Alene","Spokane","Yakama","Umatilla","Chinook","Makah","Tlingit","Haida","Tsimshian","Kwakwaka'wakw|kwakiutl","Nuu-chah-nulth|nootka","Mandan","Hidatsa","Arikara","Assiniboine","Omaha","Ponca","Otoe|oto","Missouria","Ioway","Quapaw","Timucua","Calusa","Apalachee","Lumbee","Shinnecock","Montaukett|montauk"]},
+nope:{"aztec":"Mesoamerican, in what is now Mexico.","maya":"Mesoamerican, in Mexico and Central America.","mayan":"Mesoamerican, in Mexico and Central America.","inca":"South American.","olmec":"Mesoamerican.","toltec":"Mesoamerican.","taino":"Caribbean."}},
+
+{id:"islamic",since:"2026-12-10",q:"Name a modern country with land once ruled by a Muslim empire or caliphate",t:{
+ 10:["Saudi Arabia","Turkey","Iran|persia","Iraq","Egypt","Spain"],
+ 25:["Syria","Morocco","Pakistan","India","Afghanistan","Algeria","Tunisia","Israel","Jordan","Portugal"],
+ 50:["Libya","Lebanon","Yemen","Bangladesh","Uzbekistan","Greece","Bulgaria","Bosnia and Herzegovina|bosnia","Albania","Hungary","Italy|sicily","Cyprus","Oman","Kuwait","Palestine","Turkmenistan","Tajikistan","Azerbaijan","Serbia"],
+ 75:["France","Malta","Armenia","Georgia","North Macedonia|macedonia","Kosovo","Montenegro","Croatia","Romania","Ukraine","Sudan","Mali","Niger","Nigeria","Mauritania","Kazakhstan","Kyrgyzstan","United Arab Emirates|uae","Qatar","Bahrain"],
+ 100:["Brunei","Malaysia","Chad","Tanzania|zanzibar","Kenya","Somalia","Russia","Slovakia","Moldova"]},
+nope:{"china":"Never under a Muslim empire.","japan":"Never under a Muslim empire.","united kingdom":"Never under a Muslim empire.","england":"Never under a Muslim empire.","germany":"Never under a Muslim empire.","austria":"Vienna held out in 1529 and 1683.","poland":"Never under a Muslim empire."}},
+
+{id:"chinaemp",since:"2026-12-10",q:"Name a modern country with land once ruled by a Chinese imperial dynasty",t:{
+ 10:["China"],
+ 25:["Taiwan","Mongolia","Vietnam"],
+ 50:["Korea|north korea|south korea","Russia"],
+ 75:["Kazakhstan","Kyrgyzstan","Tajikistan","Myanmar|burma"],
+ 100:["Uzbekistan","Afghanistan"]},
+nope:{"japan":"Never ruled by China; the Yuan invasions failed.","india":"Never ruled by China.","nepal":"Sent tribute to the Qing, but was never ruled.","thailand":"A tributary, never ruled.","laos":"A tributary, never ruled.","hong kong":"Part of China today, not a separate country.","macau":"Part of China today, not a separate country.","tibet":"Part of China today, not a separate country."}},
+
+{id:"romancity",since:"2026-12-10",q:"Name a city of the Roman Empire (ancient or modern name)",t:{
+ 10:["Rome","Pompeii","Constantinople|byzantium|istanbul","London|londinium"],
+ 25:["Alexandria","Carthage","Paris|lutetia","Athens","Jerusalem|aelia capitolina","Antioch","Herculaneum","Ostia","Milan|mediolanum","Naples|neapolis","Ravenna"],
+ 50:["Ephesus","Corinth","Thessaloniki|thessalonica","Trier|augusta treverorum","Cologne|colonia agrippina|koln","Vienna|vindobona","Budapest|aquincum","Lyon|lugdunum","Marseille|massilia","Barcelona|barcino","York|eboracum","Bath|aquae sulis","Leptis Magna","Damascus","Caesarea|caesarea maritima","Palmyra","Verona","Florence|florentia","Turin|augusta taurinorum","Bologna|bononia","Mérida|merida|emerita augusta","Córdoba|cordoba|corduba","Seville|hispalis","Cádiz|cadiz|gades","Lisbon|olisipo","Nîmes|nimes|nemausus","Arles|arelate","Colchester|camulodunum","Tarragona|tarraco","Split|spalatum","Syracuse","Petra"],
+ 75:["Chester|deva","Gloucester|glevum","Lincoln|lindum","St Albans|verulamium","Narbonne|narbo","Bordeaux|burdigala","Toulouse|tolosa","Mainz|mogontiacum","Strasbourg|argentoratum","Belgrade|singidunum","Sofia|serdica","Beirut|berytus","Tyre","Sidon","Baalbek|heliopolis","Pergamon|pergamum","Izmir|smyrna","Ankara|ancyra","Tarsus","Palermo|panormus","Genoa|genua","Pisa|pisae","Rimini|ariminum","Padua|patavium","Aquileia","Capua","Brindisi|brundisium"],
+ 100:["Timgad|thamugadi","Volubilis","Sabratha","Jerash|gerasa","Ljubljana|emona","Xanten","Regensburg|castra regina","Augsburg|augusta vindelicorum","Bonn|bonna","Geneva|genava","Aosta|augusta praetoria","Trieste|tergeste","Brescia|brixia","Como|comum","Tivoli|tibur","Messina","Pula|pola","Salona","Nicaea|iznik","Nicomedia|izmit","Tangier|tingis","Dura-Europos|dura europos","Apamea","Cyrene","Utica","Hippo Regius|hippo","Silchester|calleva atrebatum","Exeter|isca dumnoniorum","Caerleon|isca augusta"]},
+nope:{"venice":"Founded after the Western Empire fell.","moscow":"Never Roman.","berlin":"Never Roman.","madrid":"Founded in the 9th century.","baghdad":"Founded in 762.","cairo":"Founded in 969.","edinburgh":"Beyond the frontier.","dublin":"Never Roman.","amsterdam":"A medieval town.","troy":"A Bronze Age city long before Rome."}},
+
+{id:"phoenicia",since:"2026-12-10",q:"Name a modern country with land once controlled by the Phoenicians or Carthage",t:{
+ 10:["Lebanon","Tunisia"],
+ 25:["Spain","Italy|sicily|sardinia","Cyprus"],
+ 50:["Syria","Libya","Algeria","Malta","Morocco"],
+ 75:["Israel","Portugal"]},
+nope:{"greece":"Traded with the Phoenicians, but was never theirs.","egypt":"A trading partner, never controlled by them.","united kingdom":"The Cornish tin trade is legend, not Phoenician control.","france":"Massalia was a rival Greek colony.","turkey":"Mostly Greek and Anatolian, not Phoenician.","iraq":"Mesopotamian, not Phoenician."}},
+
+{id:"venice",since:"2026-12-10",q:"Name a modern country with land once ruled by Venice or Genoa",t:{
+ 10:["Italy","Croatia"],
+ 25:["Greece","Cyprus"],
+ 50:["Slovenia","Montenegro","France|corsica","Turkey"],
+ 75:["Albania","Ukraine|crimea","Monaco"],
+ 100:["Lebanon","Tunisia"]},
+nope:{"spain":"A trading partner, never ruled by either republic.","egypt":"A trading partner, never ruled.","bosnia and herzegovina":"Inland, beyond Venetian Dalmatia.","austria":"Took over Venice in 1797, not the other way round.","malta":"Ruled by the Knights of St John, not Venice or Genoa."}},
+
+{id:"sweden",since:"2026-12-10",q:"Name a modern country with land once ruled by the Swedish Empire (1611–1721)",t:{
+ 10:["Sweden","Finland"],
+ 25:["Estonia","Latvia|livonia","Germany|swedish pomerania"],
+ 50:["Russia|ingria","Poland","Norway"],
+ 75:["United States|usa|us|america|new sweden|delaware"],
+ 100:["Ghana|swedish gold coast"]},
+nope:{"denmark":"A great rival: Sweden took Scania from it, but held no land still Danish today.","lithuania":"Occupied in wartime, but not ruled.","ukraine":"Charles XII campaigned there in 1708–09 but held no land.","iceland":"Danish, never Swedish.","st barthelemy":"Swedish from 1784, after the empire's era (and not a country)."}},
+
+{id:"alexander",since:"2026-12-10",q:"Name a modern country with land conquered or crossed by Alexander the Great",t:{
+ 10:["Greece","Egypt","North Macedonia|macedonia"],
+ 25:["Turkey","Iran|persia","Iraq","Afghanistan"],
+ 50:["Syria","Lebanon","Israel","Pakistan","Bulgaria","Uzbekistan"],
+ 75:["India","Albania","Tajikistan","Turkmenistan","Jordan","Palestine","Cyprus"],
+ 100:["Libya","Serbia","Romania"]},
+nope:{"italy":"Alexander never went west; his uncle campaigned there.","rome":"Alexander never went west.","china":"His conquests stopped in Central Asia.","saudi arabia":"He planned an Arabian campaign, but died first.","nepal":"Beyond his furthest advance.","ethiopia":"Never reached."}},
+
+{id:"axis2",since:"2026-12-10",q:"Name a country on the Axis side in World War II",t:{
+ 10:["Germany","Italy","Japan"],
+ 25:["Hungary","Romania","Bulgaria"],
+ 50:["Finland","Thailand|siam","Croatia","Slovakia"],
+ 75:["Iraq","Manchukuo","Albania","Burma|myanmar","Philippines"],
+ 100:["Serbia|nedic","Wang Jingwei regime|reorganized national government"]},
+nope:{"spain":"Officially neutral.","vichy france":"Collaborated, but never joined the Axis.","switzerland":"Neutral.","sweden":"Neutral.","soviet union":"Allied with Germany in 1939–41, but never Axis.","argentina":"Neutral until 1945.","austria":"Annexed by Germany in 1938.","china":"Fought Japan; only a puppet regime sided with the Axis."}},
+
+{id:"waragainstde",since:"2026-12-10",q:"Name a country that was at war with Germany in World War II",t:{
+ 10:["United Kingdom|uk|britain|great britain|england","France","United States|usa|us|america","Soviet Union|ussr|russia"],
+ 25:["Canada","Poland","Australia","New Zealand","Netherlands|holland","Belgium","Norway","Greece","Yugoslavia","South Africa"],
+ 50:["Brazil","China","India","Mexico","Luxembourg","Italy","Romania","Bulgaria"],
+ 75:["Czechoslovakia","Finland","Ethiopia","Iraq","Iran","Turkey","Egypt","Cuba","Philippines","Argentina","Chile","Peru","Colombia","Venezuela","Uruguay","Ecuador","Paraguay","Bolivia","Saudi Arabia","Syria","Lebanon","Liberia"],
+ 100:["Hungary","Nepal","Panama","Costa Rica","Dominican Republic","Nicaragua","Haiti","Honduras","Guatemala","El Salvador"]},
+nope:{"japan":"Germany's ally.","denmark":"Occupied in 1940, but never formally at war.","sweden":"Neutral.","switzerland":"Neutral.","spain":"Neutral.","portugal":"Neutral.","ireland":"Neutral.","mongolia":"Declared war on Japan only."}},
+
+{id:"warsaw",since:"2026-12-10",q:"Name a member of the Warsaw Pact or Comecon",t:{
+ 10:["Soviet Union|ussr|russia","Poland","East Germany|gdr|german democratic republic"],
+ 25:["Czechoslovakia|czech republic|czechia|slovakia","Hungary","Romania","Bulgaria"],
+ 50:["Cuba","Albania"],
+ 75:["Mongolia","Vietnam"]},
+nope:{"germany":"East Germany was a member; West Germany was in NATO.","yugoslavia":"Only an associate of Comecon.","china":"An ally for a time, but never a member.","north korea":"An observer, never a member.","finland":"Had a cooperation agreement only.","austria":"Neutral.","ukraine":"Part of the Soviet Union, not a member in its own right."}},
+
+{id:"space",since:"2026-12-10",q:"Name a country that has put a satellite into orbit on its own rocket",t:{
+ 10:["United States|usa|us|america","Russia|soviet union|ussr"],
+ 25:["China","France","Japan","India"],
+ 50:["United Kingdom|uk|britain|great britain|england","Israel","Iran","North Korea"],
+ 75:["South Korea"],
+ 100:["New Zealand","Ukraine"]},
+nope:{"germany":"Contributes through ESA, but has never launched its own.","brazil":"Its VLS launches failed.","canada":"Its satellites have flown on foreign rockets.","italy":"Its early San Marco satellites flew on US Scout rockets.","australia":"WRESAT (1967) flew on a US-supplied rocket.","kazakhstan":"Hosts Baikonur, but the rockets are Russian.","european union":"Not a country; ESA is an agency."}},
+
+{id:"nuclear",since:"2026-12-10",q:"Name a country that has had nuclear weapons of its own (now or in the past)",t:{
+ 10:["United States|usa|us|america","Russia|soviet union|ussr"],
+ 25:["United Kingdom|uk|britain|great britain|england","France","China","North Korea"],
+ 50:["India","Pakistan","Israel"],
+ 75:["South Africa","Ukraine","Kazakhstan","Belarus"]},
+nope:{"iran":"Has enriched uranium, but is not known to have built a weapon.","germany":"Hosts US weapons under NATO sharing, but has none of its own.","italy":"Hosts US weapons under NATO sharing.","turkey":"Hosts US weapons under NATO sharing.","belgium":"Hosts US weapons under NATO sharing.","netherlands":"Hosts US weapons under NATO sharing.","libya":"Abandoned its program in 2003.","iraq":"Its program was dismantled before it built a weapon.","japan":"Never built one.","sweden":"Researched them, but never built one."}}
 ];
